@@ -1,0 +1,101 @@
+/* Prompt 007: compact culinary stage. All geometry lives in the SVG's 640 × 430 coordinates. */
+.interactive-lab { padding-block: 24px 42px; }
+.lab-atmosphere { background: radial-gradient(ellipse at 50% 35%, rgb(79 88 57 / 13%), transparent 46%), linear-gradient(180deg, rgb(9 17 13 / 94%), rgb(10 18 14 / 91%) 60%, #101510), url('/assets/backgrounds/kitchen.webp') center / cover; }
+.lab-container { width: min(1680px, calc(100% - 48px)); }
+.lab-page-heading { margin-block-end: 20px; }
+.lab-page-heading h1 { font-size: clamp(30px, 2.6vw, 43px); margin-block: 5px 8px; }
+.lab-page-heading > div > p:last-child { font-size: 13px; }
+.lab-workspace { grid-template-columns: minmax(235px,.86fr) minmax(370px,1.65fr) minmax(280px,1fr); gap: 22px; }
+.lab-shelf, .current-mixture { padding: 19px 15px 16px; backdrop-filter: none; background: rgb(19 28 22 / 93%); }
+.lab-panel-heading { margin-block-end: 16px; }
+.lab-panel-heading h2 { font-size: 20px; }
+.bottle-shelf { max-height: min(510px, calc(100dvh - 363px)); min-height: 185px; }
+.shelf-ingredient { min-height: 148px; padding: 8px 5px; }
+.shelf-ingredient img, .shelf-ingredient .supporting-visual { height: 91px; }
+.lab-workbench { padding: 4px 0 0; }
+.lab-animation-stage { isolation: isolate; direction: ltr; }
+.selected-bottle-stage, .lab-workbench .selected-product-panel { display: block; height: auto; padding: 0; position: relative; }
+.mixing-bowl { width: 100%; margin: 0; max-width: none; filter: drop-shadow(0 14px 22px #0004); }
+.pour-bottle-asset { width: 100%; height: 100%; }
+.pour-bottle-asset > img, .pour-bottle-asset > .supporting-visual { width: 100%; height: 100%; object-fit: contain; margin: 0; filter: drop-shadow(0 7px 6px #0007); animation: none; }
+.selected-ingredient-copy { position: absolute; top: 10%; left: 48%; right: 3%; pointer-events: auto; }
+[dir=rtl] .selected-ingredient-copy { direction: rtl; }
+.selected-bottle-stage > div.selected-ingredient-copy { max-width: none; padding: 0; }
+.selected-ingredient-copy h2 { font-size: clamp(20px, 1.85vw, 29px); line-height: 1.18; margin-block: 5px; }
+.selected-ingredient-copy .eyebrow { font-size: 9px; line-height: 1.5; }
+.selected-ingredient-copy.is-pouring { opacity: 0; pointer-events: none; }
+.selected-ingredient-copy .no-selected-bottle { font-size: 13px; }
+.no-selected-bottle p { font-size: 15px; }
+.lab-product-link { font-size: 12px; margin-block-start: 9px; }
+.pour-feedback { position: absolute; z-index: 3; left: 10%; right: 10%; top: 1%; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; direction: inherit; }
+[dir=rtl] .pour-feedback { direction: rtl; }
+.pour-feedback p { color: #e9e0c1; font-size: 12px; }
+.pour-feedback button { color: #f3d397; border: 1px solid #736746; border-radius: 6px; background: #14221b; padding: 7px 12px; min-height: 36px; font-size: 12px; }
+.pour-feedback [role=progressbar] { flex-basis: 100%; height: 3px; background: #28372b; overflow: hidden; border-radius: 3px; }
+.pour-feedback [role=progressbar] span { display: block; height: 100%; background: #c5aa6b; transform-origin: left; }
+.lab-measurement { padding: 15px 17px; margin: -2px 0 0; background: rgb(19 29 23 / 95%); backdrop-filter: none; }
+.lab-quantity:not(.quantity-compact) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(125px,.7fr); column-gap: 14px; }
+.lab-quantity:not(.quantity-compact) > label { grid-column: 1/-1; margin-block-end: 8px; }
+.lab-quantity:not(.quantity-compact) .quantity-actions { grid-column: 2; grid-row: 2; }
+.lab-quantity:not(.quantity-compact) .quantity-presets { grid-column: 1/-1; grid-row: 3; margin-block: 9px 0; }
+.lab-quantity:not(.quantity-compact) .quantity-hint { grid-column: 1/-1; grid-row: 4; margin: 8px 0 0; }
+.lab-quantity:not(.quantity-compact) .lab-field-error { grid-column: 1/-1; }
+.quantity-actions .button { min-height: 46px; padding-inline: 10px; font-size: 13px; }
+.quantity-presets button { font-size: 12px; min-height: 34px; }
+.lab-live-message { min-height: 22px; margin-block-start: 9px; }
+.bowl-illustration-note { margin: 3px 0 0; font-size: 11px; text-align: start; color: #bac4b3; }
+.bowl-illustration-note summary { display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; min-height: 28px; color: #c8c8af; }
+.bowl-illustration-note p { padding: 10px 13px; line-height: 1.7; border: 1px solid #344637; border-radius: 8px; }
+.mixture-total { padding-block-end: 14px; }
+.mixture-empty { padding-block: 28px; }
+.mixture-history { padding-block-start: 14px; }
+.mixture-row.recently-added { animation: deposit-highlight 1.4s ease-out; }
+.mixture-row-actions button:disabled { opacity: .4; cursor: wait; }
+@keyframes deposit-highlight { from { background: #466b3c55; } to { background: transparent; } }
+@media (min-width: 1151px) and (max-height: 850px) {
+  .interactive-lab { padding-block-start: 16px; }
+  .lab-page-heading { margin-block-end: 14px; }
+  .lab-page-heading h1 { font-size: 33px; }
+  .lab-page-heading .eyebrow { font-size: 10px; }
+  .lab-page-heading > div > p:last-child { font-size: 12px; }
+  .lab-workspace { gap: 18px; grid-template-columns: minmax(225px,.85fr) minmax(370px,1.65fr) minmax(275px,1fr); }
+  .lab-animation-stage { max-width: min(100%, calc((100dvh - 405px) * 1.488)); margin-inline: auto; }
+  .lab-measurement { padding: 12px 14px; }
+  .selected-ingredient-copy h2 { font-size: 21px; }
+  .lab-panel-heading h2 { font-size: 18px; }
+}
+@media (max-width:1150px) { .lab-workspace { grid-template-columns: 240px minmax(0,1fr); } .bottle-shelf { max-height: 500px; } .current-mixture { grid-column: 1/-1; } }
+@media (max-width:850px) { .lab-container { width: calc(100% - 32px); } .lab-workspace { grid-template-columns: 210px minmax(0,1fr); gap: 16px; } .bottle-shelf { max-height: 490px; } .selected-ingredient-copy h2 { font-size: 20px; } .lab-quantity:not(.quantity-compact) { grid-template-columns: minmax(0,1fr) 125px; column-gap: 8px; } }
+@media (max-width:700px) {
+  .interactive-lab { padding-block-start: 20px; }
+  .lab-workspace { display: flex; }
+  .lab-page-heading h1 { font-size: 32px; }
+  .lab-mobile-jumps { margin-block-end: 16px; }
+  .lab-workbench { width: 100%; }
+  .selected-bottle-stage { height: auto; }
+  .mixing-bowl { width: 100%; margin: 0; }
+  .selected-ingredient-copy { top: 0; left: 46%; right: 0; }
+  .selected-ingredient-copy h2 { font-size: 20px; }
+  .selected-ingredient-copy .eyebrow { font-size: 8px; }
+  .selected-ingredient-copy .no-selected-bottle p { font-size: 12px; }
+  .pour-feedback { left: 3%; right: 3%; top: 0; }
+  .pour-feedback p { font-size: 11px; max-width: 65%; }
+  .pour-feedback button { padding: 6px 9px; min-height: 34px; }
+  .lab-measurement { padding: 14px; }
+  .lab-quantity:not(.quantity-compact) { grid-template-columns: minmax(0,1fr) 130px; }
+  .quantity-stepper { gap: 5px; }
+  .quantity-stepper > button { width: 32px; height: 36px; }
+  .quantity-stepper > input { font-size: 20px; }
+  .quantity-actions .button { min-height: 46px; font-size: 12px; }
+  .bottle-shelf { max-height: 350px; }
+  .lab-shelf { padding: 20px 14px; }
+  .current-mixture { padding: 22px 18px; }
+}
+@media (max-height:500px) and (min-width:701px) {
+  .lab-animation-stage { max-width: min(420px, calc((100dvh - 160px) * 1.488)); margin-inline: auto; }
+  .selected-ingredient-copy { top: 3%; }
+  .selected-ingredient-copy h2 { font-size: 18px; line-height: 1.15; margin-block: 3px; }
+  .selected-ingredient-copy .eyebrow { font-size: 8px; line-height: 1.3; margin-block-end: 3px; }
+  .selected-ingredient-copy .lab-product-link { font-size: 11px; margin-block-start: 4px; }
+}
+@media (prefers-reduced-motion:reduce) { .mixture-row.recently-added { animation: none; } }

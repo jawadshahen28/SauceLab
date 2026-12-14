@@ -1,0 +1,10 @@
+{
+  "sharedEnginesUnchanged": true,
+  "environmentUnchanged": true,
+  "artworkUnchanged": true,
+  "backendChanged": [
+    "server/src/ai/engine/assistant.ts",
+    "server/src/ai/providers/gemini.ts",
+    "server/src/ai/providers/geminiInstructions.ts"
+  ]
+}

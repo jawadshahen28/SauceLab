@@ -1,0 +1,7 @@
+import mongoose,{Schema} from 'mongoose';
+import {storeSchema,type Store} from '@saucelab/shared';
+export type StoreRecord=Omit<Store,'photoUrl'|'availabilitySource'> & {photo?:Buffer;hasPhoto?:boolean};
+const schema=new Schema<StoreRecord>({id:{type:String,required:true,unique:true,immutable:true},name:{type:String,required:true},city:{type:String,required:true},district:{type:String,required:true},address:{type:String,required:true},phone:{type:String,default:null},sourceUrl:{type:String,required:true},coordinates:{type:Schema.Types.Mixed,default:null},coordinateSource:{type:String,default:null},availableProducts:{type:[String],required:true},active:{type:Boolean,required:true},version:{type:Number,required:true},hasPhoto:{type:Boolean,default:false},photo:{type:Buffer,select:false}},{collection:'stores',timestamps:true,strict:'throw',bufferCommands:false,autoCreate:false});
+schema.pre('validate',function(){publicStore(this,Boolean(this.hasPhoto));});
+export const StoreModel=mongoose.model<StoreRecord>('Store',schema);
+export function publicStore(r:StoreRecord,hasPhoto=false):Store{return storeSchema.parse({id:r.id,name:r.name,city:r.city,district:r.district,address:r.address,phone:r.phone,sourceUrl:r.sourceUrl,coordinates:r.coordinates,coordinateSource:r.coordinateSource,availableProducts:r.availableProducts,active:r.active,version:r.version,availabilitySource:'owner-reported',photoUrl:hasPhoto?`/api/stores/${r.id}/photo?v=${r.version}`:null});}

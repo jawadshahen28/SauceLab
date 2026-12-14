@@ -1,0 +1,6 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Local dependencies, private cache and generated build/test output"
+paths = ['''(^|/|\\)(node_modules|\.git|\.cache|dist|build|test-results|playwright-report)(/|\\)''']

@@ -1,0 +1,38 @@
+{
+  "name": "saucelab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": "^22.22.0 || >=24.0.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others -n shared,client,server -c blue,green,yellow \"npm run dev -w shared\" \"npm run dev -w client\" \"npm run dev -w server\"",
+    "build": "npm run build -w shared && npm run build -w client && npm run build -w server",
+    "typecheck": "npm run build -w shared && npm run typecheck --workspaces && tsc -p tsconfig.tools.json",
+    "lint": "eslint . --max-warnings 0",
+    "test:e2e": "npm run build -w shared && playwright test",
+    "predev": "npm run build -w shared",
+    "db:seed": "npm run build -w shared && npm run db:seed -w server",
+    "test:api": "npm run build -w shared && npm run test -w server",
+    "test:unit": "npm run build -w shared && node --import tsx --test tests/unit/*.test.ts",
+    "db:experiment-admin": "npm run build -w shared && npm run db:experiment-admin -w server --"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.2",
+    "concurrently": "10.1.0",
+    "eslint": "10.16.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-react-refresh": "0.5.8",
+    "globals": "17.15.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

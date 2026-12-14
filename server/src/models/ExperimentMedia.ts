@@ -1,0 +1,4 @@
+import mongoose, {Schema} from 'mongoose';
+export interface ExperimentMediaRecord {mediaId:string;kind:'video'|'thumbnail';format:'mp4'|'webm'|'jpg';bytes:number;durationSeconds:number|null;uploadedAt:string;ownerId:string;references:string[];state:'ready'|'deleting'}
+const schema=new Schema<ExperimentMediaRecord>({mediaId:{type:String,required:true,unique:true,immutable:true},kind:{type:String,required:true,enum:['video','thumbnail']},format:{type:String,required:true,enum:['mp4','webm','jpg']},bytes:{type:Number,required:true},durationSeconds:{type:Number,default:null},uploadedAt:{type:String,required:true},ownerId:{type:String,required:true},references:{type:[String],default:[]},state:{type:String,enum:['ready','deleting'],default:'ready'}},{collection:'experiment_media',versionKey:false});
+export const ExperimentMediaModel=mongoose.model<ExperimentMediaRecord>('ExperimentMedia',schema);

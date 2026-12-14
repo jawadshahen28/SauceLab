@@ -1,0 +1,60 @@
+.flavor-analysis { border-block-start: 1px solid var(--line); margin-block-start: 18px; padding-block-start: 18px; min-width: 0; font-size: 12px; line-height: 1.65; }
+.analysis-heading { display: flex; align-items: center; gap: 8px; color: #ddc68d; }
+.analysis-heading h3 { font-size: 14px; font-weight: 600; }
+.analysis-status { display: inline-block; font-size: 10px; color: #e7cc99; border: 1px solid #786243; border-radius: 4px; padding: 1px 6px; margin-block: 11px 6px; }
+.analysis-summary { color: #f0ebdd; font-size: 13px; }
+.analysis-empty, .analysis-note { color: #b9c5b1; font-size: 11px; line-height: 1.7; overflow-wrap: anywhere; }
+.analysis-empty { padding-block: 12px 2px; }
+.analysis-glance { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-block: 12px; }
+.analysis-glance > span { color: #aebda7; font-size: 10px; }
+.analysis-glance strong { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: #e6deca; }
+.analysis-swatch { display: inline-block; height: 16px; width: 16px; border: 1px solid #b8b59a; border-radius: 50%; flex-shrink: 0; }
+.analysis-allergen-warning { font-size: 10px; color: #e0c69c; border-inline-start: 2px solid #9f7c4d; padding-inline-start: 8px; }
+.flavor-analysis details { border-block-start: 1px solid var(--line); margin-block-start: 12px; padding-block-start: 8px; }
+.flavor-analysis summary { cursor: pointer; color: #dcd8c2; padding-block: 4px; min-height: 32px; font-size: 11px; }
+.analysis-details > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.analysis-details[open] > summary svg { transform: rotate(180deg); }
+.analysis-details > .analysis-note { margin-block: 8px; }
+.flavor-radar { width: min(100%, 310px); height: auto; display: block; margin-inline: auto; color: #b6c8ad; }
+.flavor-radar text { font-size: 10px; fill: #d2d9c7; font-family: inherit; }
+.sensory-row { margin-block: 12px; }
+.sensory-row > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sensory-row strong { font-weight: 500; color: #e6c894; font-size: 11px; }
+.sensory-row small { color: #a8b69d; font-size: 9px; }
+.sensory-row p { color: #adbda4; font-size: 9px; margin-block-start: 3px; }
+.sensory-track { height: 5px; border-radius: 3px; background: #344432; margin-block-start: 5px; overflow: hidden; }
+.sensory-track > span { display: block; height: 100%; background: #cfa563; border-radius: inherit; }
+.analysis-facts > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px; padding-block: 7px; border-block-end: 1px solid var(--line); }
+.analysis-facts dt { color: #b9c5b1; }.analysis-facts dd { margin: 0; color: #e4d4af; }
+.analysis-pricing form { margin-block-start: 9px; }
+.analysis-pricing label { display: block; font-size: 10px; color: #bfccb4; }
+.analysis-pricing input, .analysis-pricing select { display: block; width: 100%; min-width: 0; min-height: 36px; border: 1px solid #56604b; background: #152019; color: #e8e8d9; border-radius: 5px; padding: 6px 7px; margin-block: 4px 9px; font-size: 12px; }
+.pricing-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pricing-fields > label { min-width: 0; }
+.pricing-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.pricing-actions button { min-height: 36px; padding: 6px 9px; border: 1px solid #756644; color: #efd4a3; border-radius: 5px; font-size: 11px; }
+.coverage-row { margin-block: 10px; font-size: 10px; color: #b9c8af; }
+.coverage-row h4 { color: #e0d6bc; font-weight: 500; }
+.analysis-allergens > p { font-size: 11px; margin-block: 8px; color: #c8cdbd; }
+.analysis-sources .analysis-note { margin-block: 10px; }
+.analysis-nutrition[open] { padding-block-start: 8px; }
+.nutrition-demo-toggle { display: flex; align-items: flex-start; gap: 7px; color: #d7d9ca; font-size: 10px; line-height: 1.5; margin-block: 7px; }
+.nutrition-demo-toggle input { margin-block-start: 2px; accent-color: #9dc58c; }
+.nutrition-demo-warning { color: #f0c98e; }
+.nutrition-scale-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-block: 9px; }
+.nutrition-scale-inputs label { min-width: 0; color: #bfc9b5; font-size: 9px; }
+.nutrition-scale-inputs input { display: block; width: 100%; min-width: 0; min-height: 32px; border: 1px solid #56604b; border-radius: 5px; background: #152019; color: #e8e8d9; padding: 5px 7px; margin-block-start: 3px; font-size: 11px; }
+.nutrition-scale-inputs input[aria-invalid="true"] { border-color: #d9907d; }
+.nutrition-table-wrap { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; scrollbar-width: thin; }
+.nutrition-table { width: 100%; min-width: 570px; border-collapse: collapse; font-size: 9px; text-align: start; }
+.nutrition-table caption { color: #aebda7; text-align: start; padding-block: 5px; }
+.nutrition-table th, .nutrition-table td { border-block-start: 1px solid var(--line); padding: 6px 5px; vertical-align: top; }
+.nutrition-table th { color: #dedac8; font-weight: 500; }
+.nutrition-table td strong { color: #ead4a6; font-weight: 500; white-space: nowrap; }
+.nutrition-table td small, .nutrition-table th small { display: block; color: #aebba4; font-size: 8px; line-height: 1.45; margin-block-start: 2px; }
+.nutrition-coverage { border-block-start: 1px solid var(--line); margin-block-start: 10px; padding-block-start: 7px; }
+.nutrition-coverage h4 { color: #dcd8c2; font-size: 10px; font-weight: 600; }
+.nutrition-coverage p { color: #b9c5b1; font-size: 9px; line-height: 1.55; margin-block-start: 5px; overflow-wrap: anywhere; }
+.nutrition-coverage p strong { color: #e4d4af; font-weight: 500; }
+.analysis-ingredient-evidence { color: #e4c997 !important; border-inline-start: 2px solid #9f7c4d; padding-inline-start: 8px; }
+@media (min-width: 701px) and (max-width: 1150px) { .analysis-details[open] { max-width: 650px; } .analysis-glance { max-width: 400px; } }

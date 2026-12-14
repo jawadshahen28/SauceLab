@@ -1,0 +1,73 @@
+{
+  "kitchen": {
+    "source": "product-detail-kit/assets/kitchen.webp",
+    "reused": "/assets/experiments/kitchen.webp",
+    "identical": true
+  },
+  "decorations": [
+    {
+      "source": "product-detail-kit/assets/ingredients/black_pepper.webp",
+      "destination": "client/public/assets/product-details/ingredients/black_pepper.webp",
+      "unchanged": true,
+      "transparentPixels": 195773,
+      "opaquePixels": 168
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/chili_flakes.webp",
+      "destination": "client/public/assets/product-details/ingredients/chili_flakes.webp",
+      "unchanged": true,
+      "transparentPixels": 307000,
+      "opaquePixels": 281
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/dried_oregano.webp",
+      "destination": "client/public/assets/product-details/ingredients/dried_oregano.webp",
+      "unchanged": true,
+      "transparentPixels": 259096,
+      "opaquePixels": 193
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/fresh_garlic.webp",
+      "destination": "client/public/assets/product-details/ingredients/fresh_garlic.webp",
+      "unchanged": true,
+      "transparentPixels": 239588,
+      "opaquePixels": 388
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/honey.webp",
+      "destination": "client/public/assets/product-details/ingredients/honey.webp",
+      "unchanged": true,
+      "transparentPixels": 240680,
+      "opaquePixels": 545
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/lemon_juice.webp",
+      "destination": "client/public/assets/product-details/ingredients/lemon_juice.webp",
+      "unchanged": true,
+      "transparentPixels": 209110,
+      "opaquePixels": 266
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/olive_oil.webp",
+      "destination": "client/public/assets/product-details/ingredients/olive_oil.webp",
+      "unchanged": true,
+      "transparentPixels": 247720,
+      "opaquePixels": 622
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/paprika.webp",
+      "destination": "client/public/assets/product-details/ingredients/paprika.webp",
+      "unchanged": true,
+      "transparentPixels": 212336,
+      "opaquePixels": 311
+    },
+    {
+      "source": "product-detail-kit/assets/ingredients/vinegar.webp",
+      "destination": "client/public/assets/product-details/ingredients/vinegar.webp",
+      "unchanged": true,
+      "transparentPixels": 258413,
+      "opaquePixels": 467
+    }
+  ],
+  "bottles": "Existing original product.images.main/card and ProductImage; no reference-retouched bottles integrated."
+}

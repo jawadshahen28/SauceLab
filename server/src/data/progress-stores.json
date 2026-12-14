@@ -1,0 +1,158 @@
+[
+  {
+    "id": "progress-store-01",
+    "name": "ÖZMAR MARKET",
+    "city": "Istanbul",
+    "district": "Beyoğlu",
+    "address": "Kamer Hatun, Aynalı Çeşme Cd. No:8, Beyoğlu, İstanbul, Türkiye",
+    "phone": "+90 538 716 76 91",
+    "sourceUrl": "https://share.google/wcCFzz3n4hl8maPwi",
+    "coordinates": {
+      "lat": 41.0349918,
+      "lng": 28.9738488
+    },
+    "coordinateSource": "https://sagenearby.com/tr/detail/istanbul-beyoglu-ozmar-market",
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  },
+  {
+    "id": "progress-store-02",
+    "name": "Desmar Süpermarket",
+    "city": "Istanbul",
+    "district": "Fatih",
+    "address": "İskenderpaşa, Değnekçi Sk. No:17 C, 34080 Fatih, İstanbul, Türkiye",
+    "phone": "+90 552 707 77 58",
+    "sourceUrl": "https://share.google/ESECqrznEyA6QlSxY",
+    "coordinates": null,
+    "coordinateSource": null,
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  },
+  {
+    "id": "progress-store-03",
+    "name": "BİG SUPERMARKET",
+    "city": "Istanbul",
+    "district": "Fatih",
+    "address": "Cankurtaran, Akbıyık Cd. No:52, 34122 Fatih, İstanbul, Türkiye",
+    "phone": "+90 543 968 27 97",
+    "sourceUrl": "https://share.google/9ZyhuD810XQX5DO7c",
+    "coordinates": null,
+    "coordinateSource": null,
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  },
+  {
+    "id": "progress-store-04",
+    "name": "Metro Toptancı Market Adana",
+    "city": "Adana",
+    "district": "Seyhan",
+    "address": "Yeşiloba, Turhan Cemal Beriker Blv., 01210 Seyhan, Adana, Türkiye",
+    "phone": "+90 322 355 22 00",
+    "sourceUrl": "https://share.google/xU0OXygbhlZugnlYL",
+    "coordinates": {
+      "lat": 36.9951315,
+      "lng": 35.2505144
+    },
+    "coordinateSource": "https://sagenearby.com/tr/detail/metro-market-adana",
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  },
+  {
+    "id": "progress-store-05",
+    "name": "Bravo Market",
+    "city": "Adana",
+    "district": "Seyhan",
+    "address": "Gürselpaşa, Türkmenbaşı Blv. 28/A, 01120 Seyhan, Adana, Türkiye",
+    "phone": null,
+    "sourceUrl": "https://share.google/i8EuJX0TOGTeOkHYS",
+    "coordinates": {
+      "lat": 37.0266812,
+      "lng": 35.2764834
+    },
+    "coordinateSource": "https://tesekkurvar.com/firma/bravo-market",
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  },
+  {
+    "id": "progress-store-06",
+    "name": "01 Adana Gross Market",
+    "city": "Adana",
+    "district": "Yüreğir",
+    "address": "Haydaroğlu, Karataş Blv. 310/A, 01280 Yüreğir, Adana, Türkiye",
+    "phone": "+90 541 915 81 82",
+    "sourceUrl": "https://share.google/nDsrqK4yqT5ZhAy9r",
+    "coordinates": {
+      "lat": 36.9574633,
+      "lng": 35.3453686
+    },
+    "coordinateSource": "https://kapsayici.com/firma/01-adana-gross-market-yuregir",
+    "availableProducts": [
+      "mexicano",
+      "barbecue",
+      "hot-chili",
+      "hot-ketchup",
+      "ketchup",
+      "amba",
+      "mustard",
+      "thousand-island",
+      "sweet-chili",
+      "mayonnaise"
+    ],
+    "active": true
+  }
+]

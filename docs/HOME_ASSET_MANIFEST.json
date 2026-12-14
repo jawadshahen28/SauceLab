@@ -1,0 +1,50 @@
+[
+  {
+    "source": "C:/Users/Lenovo/Downloads/عبوات بروغرس الثلاثية للصلصات-2.png",
+    "name": "home-hero-bottles",
+    "width": 1457,
+    "height": 1080,
+    "transparent": 706011,
+    "partial": 867215,
+    "opaque": 334,
+    "alphaDifferences": 0,
+    "bounds": {
+      "minX": 205,
+      "minY": 9,
+      "maxX": 1252,
+      "maxY": 1046
+    }
+  },
+  {
+    "source": "C:/Users/Lenovo/Downloads/وعاء صلصة حارة مزين بالريحان-1.png",
+    "name": "home-hero-bowl",
+    "width": 1774,
+    "height": 887,
+    "transparent": 736254,
+    "partial": 837126,
+    "opaque": 158,
+    "alphaDifferences": 0,
+    "bounds": {
+      "minX": 204,
+      "minY": 111,
+      "maxX": 1574,
+      "maxY": 862
+    }
+  },
+  {
+    "source": "C:/Users/Lenovo/Downloads/ثلاثي صلصات بروجريس مع الطماطم والأعشاب.png",
+    "name": "home-promo-bottles",
+    "width": 1536,
+    "height": 1024,
+    "transparent": 685837,
+    "partial": 887027,
+    "opaque": 0,
+    "alphaDifferences": 0,
+    "bounds": {
+      "minX": 20,
+      "minY": 11,
+      "maxX": 1500,
+      "maxY": 962
+    }
+  }
+]

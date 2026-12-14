@@ -1,0 +1,15 @@
+import { Router } from 'express';
+import { rateLimit } from 'express-rate-limit';
+import { authAvailable, requireAuth, trustedMutation, requireCsrf } from '../middleware/auth.js';
+import { recipes } from '../controllers/recipes.js';
+export const recipesRouter = Router();
+recipesRouter.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+recipesRouter.use(authAvailable, requireAuth);
+recipesRouter.get('/', recipes);
+recipesRouter.get('/:id', recipes);
+recipesRouter.use(trustedMutation, requireCsrf, rateLimit({ windowMs: 60000, limit: 60, standardHeaders: 'draft-8', legacyHeaders: false, message: { error: { code: 'RECIPE_RATE_LIMITED', message: 'Try again later' } } }));
+recipesRouter.post('/:id/batch', recipes);
+recipesRouter.post('/', recipes);
+recipesRouter.patch('/:id', recipes);
+recipesRouter.delete('/:id', recipes);
+recipesRouter.post('/:id/duplicate', recipes);

@@ -1,0 +1,35 @@
+import { Router } from 'express';
+import { rateLimit } from 'express-rate-limit';
+import { authAvailable, trustedMutation, requireAuth, requireCsrf } from '../middleware/auth.js';
+import { register, login, logout, me, updateProfile, changePassword } from '../controllers/auth.js';
+import { requirePending, requirePendingCsrf } from '../middleware/verification.js';
+import { pendingMe, resendVerification, verifyEmail, cancelPending } from '../controllers/verification.js';
+import { readSessionCookie } from '../services/sessions.js';
+import { pendingCookieName } from '../services/verification.js';
+
+const message = { error: { code: 'AUTH_RATE_LIMITED', message: 'Too many account attempts. Try again later.' } };
+export const credentialLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 15, standardHeaders: 'draft-8', legacyHeaders: false, skipSuccessfulRequests: true, message });
+export const registerLimiter = rateLimit({ windowMs: 60 * 60_000, limit: 5, standardHeaders: 'draft-8', legacyHeaders: false, message });
+export const profileLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 20, standardHeaders: 'draft-8', legacyHeaders: false, message });
+export const verificationLimiter = rateLimit({ windowMs: 15 * 60_000, limit: 40, standardHeaders: 'draft-8', legacyHeaders: false, message });
+export const resendLimiter = rateLimit({ windowMs: 60 * 60_000, limit: 10, standardHeaders: 'draft-8', legacyHeaders: false, message });
+export const authRouter = Router();
+authRouter.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+authRouter.use(authAvailable);
+authRouter.post('/register', trustedMutation, registerLimiter, credentialLimiter, register);
+authRouter.post('/login', trustedMutation, credentialLimiter, login);
+authRouter.get('/me', (req, res, next) => {
+  const hasPending = (req.headers.cookie ?? '').split(';').some((value) => value.trim().startsWith(pendingCookieName() + '='));
+  if (hasPending && !readSessionCookie(req)) return requirePending(req, res, (error?: unknown) => error ? next(error) : pendingMe(req, res, next));
+  return requireAuth(req, res, (error?: unknown) => error ? next(error) : me(req, res, next));
+});
+authRouter.post('/logout', trustedMutation, requireAuth, requireCsrf, logout);
+authRouter.get('/pending-verification', requirePending, pendingMe);
+authRouter.delete('/pending-verification', trustedMutation, requirePending, requirePendingCsrf, cancelPending);
+authRouter.post('/verify-email', trustedMutation, verificationLimiter, requirePending, requirePendingCsrf, verifyEmail);
+authRouter.post('/resend-verification', trustedMutation, resendLimiter, requirePending, requirePendingCsrf, resendVerification);
+export const usersRouter = Router();
+usersRouter.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+usersRouter.use(authAvailable, trustedMutation, requireAuth, requireCsrf, profileLimiter);
+usersRouter.patch('/me', updateProfile);
+usersRouter.patch('/me/password', credentialLimiter, changePassword);

@@ -1,0 +1,28 @@
+/* Prompt 008: existing steel workbench, with compact stirring controls. */
+.mixing-controls { margin-block-start: 10px; padding: 11px 14px; border: 1px solid #53674466; border-radius: 10px; background: #14241bdd; }
+.mixing-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.mixing-actions .mix-action { min-height: 39px; padding: 8px 17px; font-size: 13px; flex: 1 1 125px; }
+.mixing-actions .lab-text-button { min-height: 36px; font-size: 12px; color: #f0d49c; padding-inline: 3px; }
+.mixing-mode { min-height: 39px; max-width: 55%; background: #102017; color: #e5dfcb; border: 1px solid #5b6946; border-radius: 8px; font-size: 12px; padding: 7px; }
+.mixing-mode:disabled { opacity: .5; }
+.mixing-status { margin-block-start: 8px; font-size: 11px; line-height: 1.65; color: #d2d2b9; }
+.current-mixture { isolation: isolate; }
+/* Keep history controls clickable while layout-animated rows pass their area. */
+.current-mixture .mixture-history { position: relative; z-index: 2; background: inherit; }
+[data-mixing-status=mixed] .mixing-status { color: #bddab3; }
+.mix-progress { height: 3px; overflow: hidden; background: #2c3a29; border-radius: 3px; margin-block-start: 7px; }
+.mix-progress span { display: block; height: 100%; background: #d6b36c; transform-origin: left; }
+[dir=rtl] .mix-progress span { transform-origin: right; }
+.manual-stir-area { touch-action: none; cursor: grab; pointer-events: all; }
+/* Chromium consults the SVG viewport for touch gesture arbitration. Scope this
+   to the active manual vessel, never the page or idle bowl. */
+.mixing-bowl.is-manual { touch-action: none; }
+.manual-stir-area > * { touch-action: none; }
+.manual-stir-area:active { cursor: grabbing; }
+.mixing-mode:focus-visible, .mixing-actions button:focus-visible { outline: 2px solid #e5be75; outline-offset: 3px; }
+@media (max-width:700px) { .mixing-controls { padding: 11px; } .mixing-mode { max-width: 55%; } }
+@media (min-width:1151px) and (min-height:600px) and (max-height:850px) {
+  .lab-animation-stage { max-width: min(100%, calc((100dvh - 465px) * 1.488)); }
+  .mixing-controls { padding: 8px 12px; margin-block-start: 8px; }
+  .mixing-actions .mix-action, .mixing-mode { min-height: 35px; }
+}

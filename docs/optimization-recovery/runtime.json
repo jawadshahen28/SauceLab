@@ -1,0 +1,60 @@
+[
+  {
+    "url": "http://localhost:5000/api/health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "SauceLab API"
+    }
+  },
+  {
+    "url": "http://localhost:5000/api/ready",
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "service": "SauceLab API",
+      "database": {
+        "status": "connected"
+      }
+    }
+  },
+  {
+    "url": "http://localhost:5000/api/ai/status",
+    "status": 200,
+    "body": {
+      "data": {
+        "configured": true,
+        "provider": "gemini-3.5-flash-lite"
+      }
+    }
+  },
+  {
+    "url": "http://localhost:5173/api/health",
+    "status": 200,
+    "body": {
+      "status": "ok",
+      "service": "SauceLab API"
+    }
+  },
+  {
+    "url": "http://localhost:5173/api/ready",
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "service": "SauceLab API",
+      "database": {
+        "status": "connected"
+      }
+    }
+  },
+  {
+    "url": "http://localhost:5173/api/ai/status",
+    "status": 200,
+    "body": {
+      "data": {
+        "configured": true,
+        "provider": "gemini-3.5-flash-lite"
+      }
+    }
+  }
+]

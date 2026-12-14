@@ -1,0 +1,112 @@
+[
+  {
+    "source": "assets-source/sauces/IMG_5896.HEIC",
+    "sha256": "4baf7f732f5f37b7c9e0adbd2636eb4018f81607b466797e6c7d22c72cd5b8b5",
+    "asset": "client/public/assets/sauces/mexicano.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 245062,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5900.HEIC",
+    "sha256": "73c30811a09421d9af0527f22f5145218b79ae83edcb63329264249ec47c9e96",
+    "asset": "client/public/assets/sauces/barbecue.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 237564,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5901.HEIC",
+    "sha256": "08ae6bd73ae26c7196f8b6adb63b0b522e65461896674796daf5457b8c8c2805",
+    "asset": "client/public/assets/sauces/hot-chili.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 181950,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5904.HEIC",
+    "sha256": "15d792364716bc55ee4ecb8d5733129ea65f92618627ab46381f9b2d6ae74d0d",
+    "asset": "client/public/assets/sauces/hot-ketchup.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 183468,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5908.HEIC",
+    "sha256": "4ed556ef5c9e542282f632bf664f8210ddbbf9ad1826ab819bef9f40015c093c",
+    "asset": "client/public/assets/sauces/ketchup.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 208200,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5911.HEIC",
+    "sha256": "7de51fd97e8d58517ee27fce462b4fa33a45a68e121d27ab6314a436609e8617",
+    "asset": "client/public/assets/sauces/amba.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 228834,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5917.HEIC",
+    "sha256": "48916d06531f3edc501988ed7c2c439063fc7ed092f1252adb3e3c356cb22a43",
+    "asset": "client/public/assets/sauces/mustard.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 206826,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5919.HEIC",
+    "sha256": "1e1a782ca582e424a9685bb687c04404b7ded18a8ad85dab55f30c4aa8284514",
+    "asset": "client/public/assets/sauces/thousand-island.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 202108,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5923.HEIC",
+    "sha256": "10f76e231fcf628cb5692fb22ef9932a1a060a7a33f59799e9e7278bdd55bb75",
+    "asset": "client/public/assets/sauces/sweet-chili.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 224202,
+    "netWeightGrams": 380
+  },
+  {
+    "source": "assets-source/sauces/IMG_5927.HEIC",
+    "sha256": "136fba409e2b8670278cf321ea3abc8980780b6d89d09e1331a6bf61ce43648c",
+    "asset": "client/public/assets/sauces/mayonnaise.webp",
+    "canvas": [
+      800,
+      1400
+    ],
+    "bytes": 219212,
+    "netWeightGrams": 380
+  }
+]

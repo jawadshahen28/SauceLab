@@ -1,0 +1,98 @@
+{
+  "source": "mongodb",
+  "count": 10,
+  "results": [
+    {
+      "id": "mexicano",
+      "title": "Mexicano Flavor",
+      "listingImage": "/assets/products-redesign/bottles/mexicano.webp",
+      "image": "/assets/products-redesign/bottles/mexicano.webp",
+      "selected": "Mexicano Flavor",
+      "labDestination": "http://localhost:5173/lab?product=mexicano",
+      "passed": true
+    },
+    {
+      "id": "barbecue",
+      "title": "Original Barbecue Sauce",
+      "listingImage": "/assets/products-redesign/bottles/barbecue.webp",
+      "image": "/assets/products-redesign/bottles/barbecue.webp",
+      "selected": "Original Barbecue Sauce",
+      "labDestination": "http://localhost:5173/lab?product=barbecue",
+      "passed": true
+    },
+    {
+      "id": "hot-chili",
+      "title": "Hot Chili Sauce",
+      "listingImage": "/assets/products-redesign/bottles/hot-chili.webp",
+      "image": "/assets/products-redesign/bottles/hot-chili.webp",
+      "selected": "Hot Chili Sauce",
+      "labDestination": "http://localhost:5173/lab?product=hot-chili",
+      "passed": true
+    },
+    {
+      "id": "hot-ketchup",
+      "title": "Hot Ketchup",
+      "listingImage": "/assets/products-redesign/bottles/hot-ketchup.webp",
+      "image": "/assets/products-redesign/bottles/hot-ketchup.webp",
+      "selected": "Hot Ketchup",
+      "labDestination": "http://localhost:5173/lab?product=hot-ketchup",
+      "passed": true
+    },
+    {
+      "id": "ketchup",
+      "title": "Regular Ketchup",
+      "listingImage": "/assets/products-redesign/bottles/regular-ketchup.webp",
+      "image": "/assets/products-redesign/bottles/regular-ketchup.webp",
+      "selected": "Regular Ketchup",
+      "labDestination": "http://localhost:5173/lab?product=ketchup",
+      "passed": true
+    },
+    {
+      "id": "amba",
+      "title": "Amba Sauce",
+      "listingImage": "/assets/products-redesign/bottles/amba.webp",
+      "image": "/assets/products-redesign/bottles/amba.webp",
+      "selected": "Amba Sauce",
+      "labDestination": "http://localhost:5173/lab?product=amba",
+      "passed": true
+    },
+    {
+      "id": "mustard",
+      "title": "Yellow Mustard",
+      "listingImage": "/assets/products-redesign/bottles/yellow-mustard.webp",
+      "image": "/assets/products-redesign/bottles/yellow-mustard.webp",
+      "selected": "Yellow Mustard",
+      "labDestination": "http://localhost:5173/lab?product=mustard",
+      "passed": true
+    },
+    {
+      "id": "thousand-island",
+      "title": "Thousand Island Dressing",
+      "listingImage": "/assets/products-redesign/bottles/thousand-island.webp",
+      "image": "/assets/products-redesign/bottles/thousand-island.webp",
+      "selected": "Thousand Island Dressing",
+      "labDestination": "http://localhost:5173/lab?product=thousand-island",
+      "passed": true
+    },
+    {
+      "id": "sweet-chili",
+      "title": "Sweet Chili Sauce",
+      "listingImage": "/assets/products-redesign/bottles/sweet-chili.webp",
+      "image": "/assets/products-redesign/bottles/sweet-chili.webp",
+      "selected": "Sweet Chili Sauce",
+      "labDestination": "http://localhost:5173/lab?product=sweet-chili",
+      "passed": true
+    },
+    {
+      "id": "mayonnaise",
+      "title": "Real Mayonnaise",
+      "listingImage": "/assets/products-redesign/bottles/real-mayonnaise.webp",
+      "image": "/assets/products-redesign/bottles/real-mayonnaise.webp",
+      "selected": "Real Mayonnaise",
+      "labDestination": "http://localhost:5173/lab?product=mayonnaise",
+      "passed": true
+    }
+  ],
+  "mutations": [],
+  "pageErrors": []
+}

@@ -1,0 +1,102 @@
+/* Only the closing Products feature strip; catalog/shelf styling stays intact. */
+.products-page .catalog-benefits {
+  display: grid;
+  grid-template-columns: minmax(235px, .9fr) repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  margin-block-start: 18px;
+  padding-block: 18px;
+  border-block: 1px solid rgb(220 173 86 / 13%);
+  background: radial-gradient(ellipse at 10% 100%, rgb(150 84 23 / 12%), transparent 58%), linear-gradient(90deg, rgb(51 36 23 / 30%), rgb(21 20 16 / 18%));
+}
+.products-page .catalog-benefits-heading {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-width: 0;
+  padding-inline: 4px 20px;
+  margin-block: 5px;
+  border-inline-end: 1px solid rgb(235 190 103 / 64%);
+}
+.products-page .catalog-benefits-heading > svg {
+  width: clamp(52px, 4.3vw, 74px);
+  height: clamp(52px, 4.3vw, 74px);
+  flex-shrink: 0;
+  color: #ffd071;
+  filter: drop-shadow(0 0 10px rgb(244 166 52 / 21%));
+}
+.products-page .catalog-benefits-heading h2 {
+  min-width: 0;
+  max-width: 230px;
+  margin: 0;
+  font-size: clamp(25px, 2.05vw, 35px);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+  color: #fff8ed;
+}
+.products-page .catalog-benefits-heading em {
+  display: inline-block;
+  position: relative;
+  padding-block-end: 8px;
+  color: #ff9e19;
+  font-style: italic;
+}
+.products-page .catalog-benefits-heading em::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  height: 8px;
+  border-block-start: 3px solid #ffa219;
+  border-radius: 50%;
+  transform: rotate(-3deg);
+}
+.products-page .catalog-benefits article {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: clamp(104px, 7.1vw, 125px);
+  gap: 15px;
+  padding: 15px 18px;
+  border: 1px solid #7ad981;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 50% 100%, rgb(43 101 44 / 24%), transparent 72%), linear-gradient(125deg, rgb(36 39 27 / 93%), rgb(37 30 22 / 88%));
+  box-shadow: inset 0 1px 1px rgb(189 255 175 / 42%), inset 0 -1px 12px rgb(86 201 76 / 8%), 0 4px 18px rgb(57 201 82 / 9%);
+}
+.products-page .catalog-benefits article:nth-child(3) {
+  border-color: #eeb85f;
+  background: radial-gradient(ellipse at 50% 100%, rgb(173 111 30 / 20%), transparent 72%), linear-gradient(125deg, rgb(57 40 24 / 94%), rgb(39 30 21 / 90%));
+  box-shadow: inset 0 1px 1px rgb(255 222 151 / 64%), inset 0 -1px 12px rgb(238 158 34 / 9%), 0 4px 18px rgb(224 140 29 / 10%);
+}
+.products-page .catalog-benefits article > svg {
+  width: clamp(43px, 3.35vw, 58px);
+  height: clamp(43px, 3.35vw, 58px);
+  flex-shrink: 0;
+  color: #5aee91;
+  filter: drop-shadow(0 0 6px rgb(57 228 113 / 22%));
+}
+.products-page .catalog-benefits article:nth-child(3) > svg { color: #f8bf52; filter: drop-shadow(0 0 6px rgb(251 171 44 / 23%)); }
+.products-page .catalog-benefits article > div { min-width: 0; }
+.products-page .catalog-benefits h3 { margin: 0; font-size: clamp(15px, 1.22vw, 20px); font-weight: 750; line-height: 1.25; color: #fffaf2; }
+.products-page .catalog-benefits p { margin-block: 6px 0; font-size: clamp(11px, .86vw, 14px); line-height: 1.45; color: #ede5d8; }
+html[dir="rtl"] .products-page .catalog-benefits-heading h2 { letter-spacing: 0; line-height: 1.45; }
+html[dir="rtl"] .products-page .catalog-benefits-heading em { font-style: normal; }
+html[dir="rtl"] .products-page .catalog-benefits-heading em::after { transform: rotate(3deg); }
+@media (max-width: 1100px) {
+  .products-page .catalog-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .products-page .catalog-benefits-heading { grid-column: 1 / -1; justify-content: center; border-inline-end: 0; padding: 0 0 13px; margin: 0; border-block-end: 1px solid rgb(235 190 103 / 38%); }
+  .products-page .catalog-benefits-heading h2 { max-width: none; font-size: 28px; }
+  .products-page .catalog-benefits-heading > svg { width: 48px; height: 48px; }
+  .products-page .catalog-benefits article { gap: 10px; padding: 14px 12px; }
+  .products-page .catalog-benefits article > svg { width: 40px; height: 40px; }
+}
+@media (max-width: 650px) {
+  .products-page .catalog-benefits { grid-template-columns: 1fr; gap: 11px; margin-block-start: 16px; padding-block: 15px; }
+  .products-page .catalog-benefits-heading { justify-content: flex-start; gap: 16px; padding-block-end: 14px; }
+  .products-page .catalog-benefits-heading h2 { font-size: 27px; }
+  .products-page .catalog-benefits article { min-height: 99px; padding: 15px 18px; gap: 16px; border-radius: 16px; }
+  .products-page .catalog-benefits article > svg { width: 46px; height: 46px; }
+  .products-page .catalog-benefits h3 { font-size: 17px; }
+  .products-page .catalog-benefits p { font-size: 12px; }
+}

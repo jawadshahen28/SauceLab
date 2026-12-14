@@ -1,0 +1,27 @@
+import { Router } from 'express';
+import { getHealth } from '../controllers/health.js';
+import { getReadiness, getProducts, getProductById } from '../controllers/products.js';
+import { authRouter, usersRouter } from './auth.js';
+import { analysisRouter } from './analysis.js';
+import { assistantRouter } from './assistant.js';
+
+import { recipesRouter } from './recipes.js';
+import { experimentsRouter,adminExperimentsRouter } from './experiments.js';
+import {experimentMediaRouter,adminExperimentMediaRouter} from './experimentMedia.js';
+import {storesRouter,adminStoresRouter} from './stores.js';
+export const apiRouter = Router();
+apiRouter.use('/stores',storesRouter);
+apiRouter.use('/admin/stores',adminStoresRouter);
+apiRouter.use('/experiment-media',experimentMediaRouter);
+apiRouter.use('/admin/experiment-media',adminExperimentMediaRouter);
+apiRouter.use('/experiments',experimentsRouter);
+apiRouter.use('/admin/experiments',adminExperimentsRouter);
+apiRouter.use('/recipes', recipesRouter);
+apiRouter.use('/analysis', analysisRouter);
+apiRouter.use('/ai', assistantRouter);
+apiRouter.use('/auth', authRouter);
+apiRouter.use('/users', usersRouter);
+apiRouter.get('/health', getHealth);
+apiRouter.get('/ready', getReadiness);
+apiRouter.get('/products', getProducts);
+apiRouter.get('/products/:id', getProductById);

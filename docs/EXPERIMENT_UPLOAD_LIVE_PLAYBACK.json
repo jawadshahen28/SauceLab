@@ -1,0 +1,20 @@
+[
+  {
+    "name": "local",
+    "mutations": 0,
+    "rangeResponses": [
+      206
+    ],
+    "cards": 1,
+    "relative": true,
+    "duration": 15.061,
+    "seeked": true,
+    "controls": true
+  },
+  {
+    "name": "tunnel",
+    "mutations": 0,
+    "rangeResponses": [],
+    "failure": "page.goto: net::ERR_NAME_NOT_RESOLVED at https://beautiful-dates-mind-coal.trycloudflare.com/experiments\nCall log:\n\u001b[2m  - navigating to \"https://beautiful-dates-mind-coal.trycloudflare.com/experiments\", waiting until \"load\"\u001b[22m\n"
+  }
+]

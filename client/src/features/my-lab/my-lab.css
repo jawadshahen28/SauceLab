@@ -1,0 +1,88 @@
+.ml-page{--gold:#efbd58;--green:#65f6a4;--line:#766044;--surface:rgba(38,31,23,.88);color:#f7f2e9;background-color:#17150f;background-size:cover;background-position:center top;background-repeat:no-repeat;min-height:calc(100dvh - 64px);padding:12px clamp(16px,2vw,34px) 24px;font:inherit;box-sizing:border-box}.ml-page *{box-sizing:border-box}.ml-page h1,.ml-page h2,.ml-page h3,.ml-page p{margin:0}.ml-page h2{font-size:clamp(16px,1.35vw,21px);display:flex;align-items:center;gap:9px}.ml-page h2 svg{color:var(--gold);flex-shrink:0}.ml-page button,.ml-page select,.ml-page input{font:inherit;color:inherit}.ml-page button,.ml-page select{cursor:pointer;border:1px solid #6c6250;background:#24221b;border-radius:999px;padding:7px 12px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}.ml-page button:hover,.ml-page button:focus-visible{border-color:var(--green);outline-offset:3px}.ml-page button:disabled{opacity:.5;cursor:not-allowed}.ml-hero{display:grid;grid-template-columns:23% 43% 34%;align-items:center;min-height:clamp(130px,11vw,180px);position:relative}.ml-intro{padding-inline:10px 22px;border-inline-end:1px solid #b59046}.ml-intro h1{font-size:clamp(35px,3.4vw,58px);font-weight:800;line-height:1.1;white-space:nowrap}.ml-intro em{color:#ff9e22}.ml-intro h1 svg{color:var(--gold);width:22px;vertical-align:top}.ml-intro p,.ml-restaurant p{font-size:13px;color:#e0d6c7;margin-top:8px;line-height:1.4}.ml-profile{display:flex;align-items:center;gap:16px;padding-inline:26px;min-width:0}.ml-profile>img,.ml-avatar{width:clamp(65px,8vw,108px);aspect-ratio:1;object-fit:cover;border-radius:50%;border:2px solid #f2e1c6;flex-shrink:0}.ml-avatar{display:grid;place-items:center;background:#322b20}.ml-avatar svg{width:42%;height:42%;color:var(--gold)}.ml-profile h2{font-size:clamp(20px,2vw,30px);margin-bottom:6px;overflow-wrap:anywhere}.ml-tag{display:inline-flex;border:1px solid #52795c;color:#a7e9b9;background:#213528;border-radius:999px;padding:2px 7px;font-size:10px;white-space:nowrap}.ml-tag.gold{color:#ffd36b;border-color:#a47b36;background:#392d19}.ml-tag.purple{color:#e4b7ff;border-color:#835891;background:#35263e}.ml-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;color:#e1d5c3;font-size:12px}.ml-meta span{display:flex;gap:5px;align-items:center}.ml-hero-products{width:100%;height:clamp(125px,12vw,180px);object-fit:contain;object-position:center bottom}.ml-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:8px 2% 16px}.ml-stat{display:flex;align-items:center;gap:18px;border:1px solid #8b7244;border-radius:15px;padding:12px 20px;background:linear-gradient(130deg,#312a1eeb,#211f18e8);min-height:74px;color:var(--gold);box-shadow:inset 0 0 18px #d19b3212}.ml-stat.green{color:var(--green);border-color:#548568;background:linear-gradient(130deg,#203629eb,#22271deb);box-shadow:inset 0 0 22px #4cf38d12}.ml-stat small{display:block;color:#f5eee3;font-size:13px;font-weight:600}.ml-stat strong{display:block;font-size:clamp(24px,2.1vw,34px);line-height:1.1;margin-top:4px}.ml-middle{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,22%);gap:14px}.ml-panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;box-shadow:inset 0 1px 0 #f9c96b22,0 8px 20px #0002;padding:15px;min-width:0}.ml-library-head,.ml-activity header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-bottom:14px}.ml-filters,.ml-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.ml-filters button,.ml-tools button,.ml-tools select{font-size:11px;padding:5px 8px}.ml-filters .selected,.ml-tools button[aria-pressed=true]{background:#173923;border-color:#6cf7a5;box-shadow:0 0 9px #50ef8c55}.ml-search{display:flex;align-items:center;gap:4px;border:1px solid #665c49;border-radius:999px;padding:4px 8px}.ml-search input{width:65px;min-width:0;border:0;background:none;outline:none;font-size:11px}.ml-recipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ml-recipes.list{grid-template-columns:1fr}.ml-recipe{background:linear-gradient(145deg,#40372b,#262219);border:1px solid #77634b;border-radius:13px;padding:9px;min-width:0}.ml-recipe-body{display:grid;grid-template-columns:40% minmax(0,1fr);gap:9px;min-height:145px}.ml-recipe-photo{width:100%;height:100%;max-height:170px;object-fit:cover;border-radius:8px}.ml-recipe-title{display:flex;align-items:start;justify-content:space-between;gap:3px}.ml-recipe-title h3{font-size:13px;overflow-wrap:anywhere}.ml-recipe-title button{padding:0;border:0;background:none;color:var(--gold)}.ml-tags{display:flex;flex-wrap:wrap;gap:4px;margin:7px 0}.ml-flavors{display:grid;gap:5px}.ml-flavors>div{display:grid;grid-template-columns:minmax(45px,1fr) minmax(20px,1fr) auto;align-items:center;gap:4px;font-size:9px}.ml-flavors i{height:5px;border-radius:6px;background:#51483c;overflow:hidden}.ml-flavors b{display:block;height:100%;border-radius:6px}.ml-card-actions{display:flex;gap:5px;margin-top:9px;flex-wrap:wrap}.ml-card-actions button{flex:1;padding:5px 7px;font-size:11px}.ml-page .ml-green{background:linear-gradient(180deg,#1c4c32,#102c1d);border:1px solid #63f6a5;box-shadow:0 0 10px #38ef8655,inset 0 0 12px #4bf18c24;color:#f3fff3}.ml-page .ml-orange{background:linear-gradient(180deg,#ffb83e,#ed8c12);border-color:#ffd077;color:#211508;font-weight:700;box-shadow:0 0 12px #ffad3544}.ml-activity header button{background:none;border:0;padding:0;font-size:11px}.ml-event{display:flex;align-items:center;gap:8px;position:relative;padding:10px 0;border-bottom:1px solid #ffffff0a}.ml-dot{width:7px;height:7px;border-radius:50%;background:#7bffad;box-shadow:0 0 9px #6efbaa;flex-shrink:0}.ml-event>svg{color:var(--gold);flex-shrink:0}.ml-event div{flex:1;min-width:0}.ml-event strong,.ml-event small{display:block;font-size:11px;overflow-wrap:anywhere}.ml-event small,.ml-event time{color:#bfb1a0;font-size:10px}.ml-event time{max-width:70px;text-align:end}.ml-empty{padding:35px 12px;color:#c5b9a8;text-align:center;grid-column:1/-1}.ml-restaurant{margin-top:15px;display:grid;grid-template-columns:20% 26% 27% 27%;align-items:center;padding:12px 18px}.ml-display{display:flex;justify-content:center;align-items:end;position:relative;height:145px;padding-bottom:17px;isolation:isolate}.ml-display img{height:90%;width:27%;object-fit:contain;z-index:1;filter:drop-shadow(0 5px 5px #0009)}.ml-display img:nth-of-type(2){height:100%}.ml-restaurant-block{padding-inline:20px;border-inline-start:1px solid #8d7142;min-width:0}.ml-restaurant-block button{margin-top:12px;font-size:12px}.ml-scale{display:flex;gap:5px;flex-wrap:wrap}.ml-scale button{border-radius:12px;padding:9px 12px}.ml-restaurant-block p{max-width:280px}.ml-page button[aria-pressed=true]{color:#a8ffbf}@media(max-width:1200px){.ml-recipes{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-restaurant{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ml-restaurant-block{padding:10px}.ml-stat{padding:12px;gap:9px}}@media(max-width:780px){.ml-page{padding:12px}.ml-hero{grid-template-columns:1fr 1fr;gap:15px}.ml-intro{border:0;padding:0}.ml-profile{padding:0;gap:8px}.ml-hero-products{grid-column:1/-1;height:125px}.ml-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin-inline:0;gap:8px}.ml-middle{grid-template-columns:1fr}.ml-restaurant{grid-template-columns:1fr}.ml-restaurant-block{border-inline-start:0;border-top:1px solid #8d7142}.ml-recipes{grid-template-columns:1fr}.ml-recipe-body{grid-template-columns:35% 1fr}.ml-hero h1{font-size:32px}.ml-profile h2{font-size:17px}.ml-profile>img,.ml-avatar{width:48px}}@media(prefers-reduced-motion:reduce){.ml-page *{scroll-behavior:auto!important;animation:none!important}}
+
+.ml-hero-products{display:flex;justify-content:center;gap:0;filter:drop-shadow(0 10px 12px #0007)}.ml-hero-products img{height:100%;width:29%;object-fit:contain}.ml-hero-products img:nth-child(2){transform:translateY(-7px)}.ml-intro h1{color:#ffac36;white-space:normal}.ml-overflow{font-size:10px;margin-top:6px}.ml-overflow summary{cursor:pointer;color:#d9c6a0}.ml-overflow button{font-size:11px;margin:5px}.ml-library{min-height:285px}.ml-notice{position:fixed;bottom:20px;inset-inline-start:20px;padding:16px;background:#203326;border:1px solid #d2ab62;border-radius:15px;z-index:50}.ml-dialog{color:#f7f2e9;background:linear-gradient(135deg,#28372a,#211b14);border:1px solid #bda165;border-radius:18px;width:min(640px,calc(100% - 24px));max-height:85dvh;padding:24px;box-shadow:0 0 50px #46cc6426}.ml-dialog::backdrop{background:#080d09bb;backdrop-filter:blur(6px)}.ml-dialog header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:18px}.ml-dialog h2{margin:0;font-size:24px}.ml-dialog button,.ml-dialog select,.ml-dialog input,.ml-dialog textarea{color:inherit;font:inherit;border:1px solid #8f784c;background:#18231a;border-radius:8px;padding:10px;max-width:100%}.ml-dialog button{cursor:pointer;margin-block:10px;border-color:#6bb58a}.ml-dialog label{display:grid;gap:6px;margin-block:15px}.ml-dialog textarea{min-height:90px;resize:vertical}.ml-dialog td,.ml-dialog th{text-align:start;padding:8px;border-bottom:1px solid #766044}.ml-dialog table{width:100%;font-size:13px}.ml-dialog p{margin-block:14px;color:#d4cbbb}.ml-dialog :focus-visible{outline:2px solid #80f4a0;outline-offset:3px}.ml-page button:focus-visible{outline:2px solid #80f4a0}.interactive-lab.sl-final .lab-toolbar-save:not(:disabled){cursor:pointer}
+
+.ml-page h1,.ml-page h2,.ml-page h3{font-family:inherit}.ml-intro h1{display:flex;align-items:flex-start;gap:8px;color:#f7f2e9;font-size:clamp(32px,3.1vw,56px)}.ml-intro h1 svg{flex-shrink:0;margin-top:4px}.ml-intro em{font-style:italic}.ml-recipe-body{height:145px;min-height:145px}.ml-recipe-photo{height:145px;max-height:145px}.ml-recipe{min-height:215px}.ml-library{min-height:260px}.ml-hero{min-height:150px}.ml-hero-products{height:150px}.ml-dialog{overflow-wrap:anywhere}.ml-dialog table{table-layout:fixed}.ml-dialog th,.ml-dialog td{overflow-wrap:anywhere}@media(min-width:781px){.ml-hero{height:160px}.ml-restaurant{padding-block:8px}.ml-display{height:140px}}@media(max-width:780px){.ml-recipe-body{height:155px}.ml-recipe-photo{height:155px;max-height:155px}}
+
+.ml-recipe-body{height:auto}.ml-tags{margin:5px 0}.ml-tag{line-height:1.2}.ml-flavors{gap:4px;line-height:1.2}.ml-flavors small{font-size:9px;line-height:1.2}.ml-recipe-title h3{line-height:1.25}
+
+.ml-field{display:grid;gap:6px;margin-block:15px}.ml-dialog .ml-field label{margin:0}
+
+/* Prompt 013.1: decoration only; stage dimensions and neighboring controls stay fixed. */
+.ml-page .ml-hero-products,
+.ml-page .ml-display {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  filter: none;
+  isolation: isolate;
+}
+.ml-page .ml-product-cluster {
+  position: absolute;
+  left: 50%;
+  width: 270px;
+  height: 190px;
+  margin-left: -135px;
+  direction: ltr;
+  pointer-events: none;
+}
+.ml-page .ml-product-cluster--header { bottom: -22px; }
+.ml-page .ml-product-cluster::before {
+  content: '';
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 0;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #120c08a6, #120c0800 72%);
+  filter: blur(3px);
+}
+.ml-page .ml-product-cluster img {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: 180px;
+  object-fit: contain;
+  transform: none;
+  filter: drop-shadow(0 2px 2px #10090485);
+}
+.ml-page .ml-product-cluster img:nth-child(1) { left: 9px; }
+.ml-page .ml-product-cluster img:nth-child(2) { left: 84px; height: 190px; z-index: 2; }
+.ml-page .ml-product-cluster img:nth-child(3) { left: 159px; }
+.ml-page .ml-product-cluster--restaurant {
+  bottom: -7px;
+  width: 220px;
+  height: 150px;
+  margin-left: -110px;
+  background: radial-gradient(ellipse at 50% 78%, #d3953d12, transparent 70%);
+}
+.ml-page .ml-product-cluster--restaurant img { height: 130px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(1) { left: 6px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(2) { left: 56px; height: 150px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(3) { left: 116px; }
+.ml-page .ml-product-cluster--restaurant::before { left: 12px; right: 25px; bottom: 0; }
+/* Exact Products cutouts have different transparent bottom margins. Register
+   their visible bottoms without resizing the existing decorative stages. */
+.ml-page .ml-product-cluster img:nth-child(1) { bottom: -1.252px; }
+.ml-page .ml-product-cluster img:nth-child(2) { bottom: -2.803px; }
+.ml-page .ml-product-cluster img:nth-child(3) { bottom: -.301px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(1) { bottom: -.904px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(2) { bottom: -2.213px; }
+.ml-page .ml-product-cluster--restaurant img:nth-child(3) { bottom: -.217px; }
+@media (max-width: 780px) {
+  .ml-page .ml-product-cluster--header {
+    bottom: -4px;
+    width: 229.5px;
+    height: 161.5px;
+    margin-left: -114.75px;
+  }
+  .ml-page .ml-product-cluster--header img { height: 153px; }
+  .ml-page .ml-product-cluster--header img:nth-child(1) { left: 7.65px; }
+  .ml-page .ml-product-cluster--header img:nth-child(2) { left: 71.4px; height: 161.5px; }
+  .ml-page .ml-product-cluster--header img:nth-child(3) { left: 135.15px; }
+  .ml-page .ml-product-cluster--header img:nth-child(1) { bottom: -1.064px; }
+  .ml-page .ml-product-cluster--header img:nth-child(2) { bottom: -2.383px; }
+  .ml-page .ml-product-cluster--header img:nth-child(3) { bottom: -.255px; }
+}

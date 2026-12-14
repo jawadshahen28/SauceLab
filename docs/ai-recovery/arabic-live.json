@@ -1,0 +1,98 @@
+{
+  "requests": [],
+  "responses": [
+    {
+      "path": "/api/auth/me",
+      "status": 401
+    },
+    {
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 200
+    },
+    {
+      "path": "/api/ai/status",
+      "status": 200
+    }
+  ],
+  "failures": [
+    {
+      "path": "/api/auth/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "path": "/api/ai/status",
+      "error": "net::ERR_ABORTED"
+    }
+  ],
+  "before": {
+    "welcome": true,
+    "blocking": 0,
+    "status": "جاهز · Gemini مهيأ"
+  },
+  "request": {
+    "valid": true,
+    "message": "بدي صوص مشاوي",
+    "language": "ar",
+    "externalProcessingConsent": true,
+    "sharePurchaseData": false,
+    "priceCount": 0,
+    "development": null
+  },
+  "http": 200,
+  "body": {
+    "data": {
+      "message": "أهلاً بك! لقد جهزت لك مقترحاً لصلصة مشاوي ممتازة تعتمد على صلصة الباربكيو الأصلية مع لمسات من العسل والثوم المدخن لتناسب المشاوي والبرجر.",
+      "proposals": [
+        {
+          "id": "barbecue-grill-blend",
+          "name": "خلطة مشاوي بروغرس المميزة",
+          "description": "صلصة مشاوي غنية ومتوازنة تعتمد على الباربكيو مع إضافات عطرية وحلاوة خفيفة تناسب اللحوم المشوية.",
+          "entries": [
+            {
+              "ingredientId": "barbecue",
+              "sourceType": "progress-product",
+              "grams": 85
+            },
+            {
+              "ingredientId": "proposed-honey",
+              "sourceType": "supporting-ingredient",
+              "grams": 7
+            },
+            {
+              "ingredientId": "proposed-garlic-powder",
+              "sourceType": "supporting-ingredient",
+              "grams": 4
+            },
+            {
+              "ingredientId": "proposed-black-pepper",
+              "sourceType": "supporting-ingredient",
+              "grams": 4
+            }
+          ],
+          "totalGrams": 100,
+          "steps": [
+            "ضع صلصة الباربكيو في وعاء التحضير.",
+            "أضف العسل ومسحوق الثوم والفلفل الأسود.",
+            "امزج المكونات جيداً حتى تتجانس تماماً.",
+            "احفظ الخليط في ثلاجة نظيفة قبل التقديم."
+          ],
+          "operation": "new-batch",
+          "pairing": "grilledMeats",
+          "reasoning": "enhance sweetness and aroma for grilled dishes",
+          "direction": "blend well"
+        }
+      ]
+    }
+  },
+  "validReply": true,
+  "arabic": true,
+  "rendered": true
+}

@@ -1,0 +1,11 @@
+import { z } from 'zod';
+import { entriesSchema } from './analysis/types.js';
+export const recipeDetailsSchema = z.object({ name: z.string().trim().min(1).max(120), description: z.string().trim().max(1200), scope: z.enum(['personal', 'restaurant']) }).strict();
+export const saveRecipeSchema = recipeDetailsSchema.extend({ entries: entriesSchema.min(1) }).strict();
+export const recipePatchSchema = recipeDetailsSchema.partial().extend({ favorite: z.boolean().optional() }).strict().refine(v => Object.keys(v).length > 0);
+export const savedRecipeSchema = saveRecipeSchema.extend({ id: z.uuid(), favorite: z.boolean(), origin: z.enum(['user-created', 'ai-generated', 'experiment-based']), testingStatus: z.enum(['untested', 'lab-tested']), experimentIds: z.array(z.string()), preparation: z.array(z.string()), createdAt: z.iso.datetime(), updatedAt: z.iso.datetime(), version: z.number().int().positive() }).strict();
+export const recipesResponseSchema = z.object({ data: z.array(savedRecipeSchema).max(500) }).strict();
+export const recipeResponseSchema = z.object({ data: savedRecipeSchema }).strict();
+export const batchResponseSchema = z.object({ data: z.object({ recipe: savedRecipeSchema, entries: z.array(z.object({ ingredientId: z.string(), sourceType: z.enum(['progress-product', 'supporting-ingredient']), grams: z.number().finite().nonnegative().max(1000000000) }).strict()).max(40), cost: z.null() }).strict() }).strict();
+export type SavedRecipe = z.infer<typeof savedRecipeSchema>;
+export type SaveRecipeInput = z.infer<typeof saveRecipeSchema>;

@@ -1,0 +1,82 @@
+{
+  "run": "diagnosed",
+  "base": [
+    {
+      "ingredientId": "mayonnaise",
+      "sourceType": "progress-product",
+      "grams": 36
+    },
+    {
+      "ingredientId": "hot-chili",
+      "sourceType": "progress-product",
+      "grams": 24
+    },
+    {
+      "ingredientId": "ketchup",
+      "sourceType": "progress-product",
+      "grams": 12
+    }
+  ],
+  "chatRequests": 1,
+  "http": 503,
+  "input": {
+    "version": 1,
+    "message": "Improve my current sauce. Goal: Increase creaminess. My request:",
+    "history": [],
+    "entries": [
+      {
+        "ingredientId": "mayonnaise",
+        "sourceType": "progress-product",
+        "grams": 36
+      },
+      {
+        "ingredientId": "hot-chili",
+        "sourceType": "progress-product",
+        "grams": 24
+      },
+      {
+        "ingredientId": "ketchup",
+        "sourceType": "progress-product",
+        "grams": 12
+      }
+    ],
+    "prices": [],
+    "language": "en",
+    "accountMode": "guest",
+    "nutrition": {
+      "mode": "label-only",
+      "servingGrams": 30,
+      "batchGrams": 1000
+    },
+    "restaurant": {
+      "budget": null,
+      "servingGrams": null,
+      "targetBatchGrams": null,
+      "servings": null
+    },
+    "externalProcessingConsent": true,
+    "sharePurchaseData": false,
+    "mixtureState": "unmixed",
+    "development": {
+      "operation": "new-batch",
+      "goal": "creamier",
+      "targetGrams": 72,
+      "servingGrams": 30,
+      "maxCost": null,
+      "maxServingCost": null,
+      "currency": "TRY",
+      "preserve": [],
+      "exclude": [],
+      "maxDeviation": null,
+      "food": "",
+      "preferences": ""
+    }
+  },
+  "body": {
+    "error": {
+      "code": "AI_INVALID_RESPONSE",
+      "message": "Assistant service unavailable"
+    }
+  },
+  "validRequest": true
+}

@@ -1,0 +1,242 @@
+[
+  {
+    "source": "saucelab_transparent_assets/paprika.png",
+    "destination": "client/public/assets/ingredients/paprika.webp",
+    "sourceBytes": 1883230,
+    "outputBytes": 568218,
+    "sourceSha256": "420a8df8fb27a3f2d211ad0c6029b026d59c05d5bbb010cc0ef365a92285a9f6",
+    "outputSha256": "3b9ead2dc050c3dcc01dd89da111055cf402be320ae73023097b994ac83cab3f",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 810559,
+    "partial": 761627,
+    "opaque": 330,
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1239,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/black_pepper.png",
+    "destination": "client/public/assets/ingredients/black_pepper.webp",
+    "sourceBytes": 2072161,
+    "outputBytes": 541584,
+    "sourceSha256": "2c7071c5faaf437993ec9f4e3cc3364652e982af857d15567f48eebadfa3b411",
+    "outputSha256": "5015a641dff7abafdd11928d7d3c2d2d2e82ef3b60e7d695fae163a99e9eaed5",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 747095,
+    "partial": 825355,
+    "opaque": 66,
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1239,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/garlic_powder.png",
+    "destination": "client/public/assets/ingredients/garlic_powder.webp",
+    "sourceBytes": 2166133,
+    "outputBytes": 581662,
+    "sourceSha256": "64d8bc4aa9c3d6f97bebc76112fd83961a915cd67fdfeb86c30eba0872cf5fb1",
+    "outputSha256": "e103fc98d2a9b4dba958a663eb32462bdc6379887afbcb8cd4a78e7b29fe030c",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 762517,
+    "partial": 809806,
+    "opaque": 193,
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1241,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/chili_flakes.png",
+    "destination": "client/public/assets/ingredients/chili_flakes.webp",
+    "sourceBytes": 1034933,
+    "outputBytes": 296358,
+    "sourceSha256": "cb8bd76e50e52115f1d385c9789ef0e355c8991a5122e68b89594862fe450179",
+    "outputSha256": "b4dfabf132563c5ec87983015d60831f18fdc6d8099bd9ae37b363880d101985",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 1175718,
+    "partial": 396482,
+    "opaque": 316,
+    "bounds": {
+      "left": 0,
+      "top": 20,
+      "right": 1237,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/onion_powder.png",
+    "destination": "client/public/assets/ingredients/onion_powder.webp",
+    "sourceBytes": 1385758,
+    "outputBytes": 371368,
+    "sourceSha256": "5cfd9fc572dfd1054bf63ee3773ca7640320cc5924cb07a3cbb790dcb3986983",
+    "outputSha256": "a395caec38311175654c037dee234e1b37f63358950938313795bf9e5be75f93",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 1044396,
+    "partial": 527818,
+    "opaque": 302,
+    "bounds": {
+      "left": 0,
+      "top": 27,
+      "right": 1229,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/dried_oregano.png",
+    "destination": "client/public/assets/ingredients/dried_oregano.webp",
+    "sourceBytes": 1561377,
+    "outputBytes": 439646,
+    "sourceSha256": "91d08b539b91a068829d02f9aed9dbfc44fa4cb6a80d18b1020249dadcd34747",
+    "outputSha256": "45b67d6cace4bb599b13466f3531abf0dc6aba5c61d2a6e906c9b05dd1c31a38",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 990067,
+    "partial": 582402,
+    "opaque": 47,
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1253,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/honey.png",
+    "destination": "client/public/assets/ingredients/honey.webp",
+    "sourceBytes": 1441950,
+    "outputBytes": 355446,
+    "sourceSha256": "b38fefd18ac2689cc6e40d344ac8a8b8264e2ac03f2b474effa21fa156758e47",
+    "outputSha256": "870f53b6793a0134082b2a70fd12ed5d29c61b9b73aeb734e2a3642ab0aadfb6",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 919523,
+    "partial": 652600,
+    "opaque": 393,
+    "bounds": {
+      "left": 0,
+      "top": 7,
+      "right": 1237,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/lemon_juice.png",
+    "destination": "client/public/assets/ingredients/lemon_juice.webp",
+    "sourceBytes": 1503753,
+    "outputBytes": 384064,
+    "sourceSha256": "4d161cb55baa6f197ab18fb6fccc2ead6463fbda6a3b4678417e8b7e4eb8211d",
+    "outputSha256": "304ce4b4d9bf95544d64eb2e08f9274b608c31985460815c11440da673cac195",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 797941,
+    "partial": 774433,
+    "opaque": 142,
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 1253,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/vinegar.png",
+    "destination": "client/public/assets/ingredients/vinegar.webp",
+    "sourceBytes": 1107331,
+    "outputBytes": 228148,
+    "sourceSha256": "6763b91fc44b18d04c579f181d661fa8a56e63b343a7858bfefc685d5e383b9e",
+    "outputSha256": "f64e05c5274283f6a02b2decad09e066de3ac3ac0046b81d79ccd197ffb00e5b",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 987021,
+    "partial": 585058,
+    "opaque": 437,
+    "bounds": {
+      "left": 0,
+      "top": 16,
+      "right": 1241,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/olive_oil.png",
+    "destination": "client/public/assets/ingredients/olive_oil.webp",
+    "sourceBytes": 1228929,
+    "outputBytes": 279664,
+    "sourceSha256": "68963f44ad586a23e253c8473661d5456eb66d6e4621eea70c4ec13c781378b1",
+    "outputSha256": "6dc6f0a5bb4fea6d10c25ec7798ef0c602f2d99aff4ed390a38fa2cc74714176",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 944388,
+    "partial": 627685,
+    "opaque": 443,
+    "bounds": {
+      "left": 0,
+      "top": 16,
+      "right": 1241,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/fresh_garlic.png",
+    "destination": "client/public/assets/ingredients/fresh_garlic.webp",
+    "sourceBytes": 1482799,
+    "outputBytes": 390936,
+    "sourceSha256": "204d62ca51770cb4d14e5b6a11255236b86b33fbe0794adf51e33bef2b80ee48",
+    "outputSha256": "473b9134e520e80a1e94469b22ea8d30fd9bdd0e86408f72f0cc05fcf54af57e",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 913825,
+    "partial": 658351,
+    "opaque": 340,
+    "bounds": {
+      "left": 0,
+      "top": 17,
+      "right": 1241,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  },
+  {
+    "source": "saucelab_transparent_assets/water.png",
+    "destination": "client/public/assets/ingredients/water.webp",
+    "sourceBytes": 962873,
+    "outputBytes": 225856,
+    "sourceSha256": "4a9639b04975611e014a66fa6b6db369650f6254c75902450f5e54155af8dc26",
+    "outputSha256": "580ba28bf32a4614e3997acc360f65322013438048918c0950d6e1e41653f966",
+    "width": 1254,
+    "height": 1254,
+    "transparent": 1082875,
+    "partial": 489435,
+    "opaque": 206,
+    "bounds": {
+      "left": 0,
+      "top": 23,
+      "right": 1215,
+      "bottom": 1253
+    },
+    "alphaDifferences": 0
+  }
+]
