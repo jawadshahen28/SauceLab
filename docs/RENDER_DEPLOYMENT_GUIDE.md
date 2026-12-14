@@ -5,6 +5,8 @@ The exact application release commit and verification results are recorded in [G
 
 No Render service, deployment, paid plan or storage resource was created by this release.
 
+The fresh-install security audit required updating the development-only `mongodb-memory-server-core` to 12.0.0, removing its vulnerable MongoDB 7.5 driver. Both the test helper and unchanged production Mongoose now resolve MongoDB 7.9.1. Full dependency and production-only audits report zero vulnerabilities. The new default isolated test binary is MongoDB 8.3.16; tests may need to download it from the official MongoDB host into the ignored local cache. This does not change the live Atlas database.
+
 ## Architecture and commands
 
 Use Node.js **24 LTS** (`.node-version` selects major 24), npm **10+**. The workspace engine also accepts Node 22.22+; release verification uses the installed Node 24 runtime. All commands below run at the repository root:
