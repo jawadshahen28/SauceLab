@@ -1,4 +1,4 @@
-import { ArrowRight, Beaker, Bookmark, BrainCircuit, ChefHat, CircleCheck, FlaskConical, Leaf, PlayCircle, Scale, SlidersHorizontal, Sparkles, UtensilsCrossed } from 'lucide-react';
+import { ArrowRight, Bookmark, BrainCircuit, ChefHat, CircleCheck, FlaskConical, Leaf, SlidersHorizontal, Sparkles, UtensilsCrossed } from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Reveal } from '../components/Reveal';
@@ -6,9 +6,9 @@ import { HomeHeroComposition } from '../features/home/HomeHeroComposition';
 import '../features/home/home-polish.css';
 
 const features = [
-  { key: 'lab', to: '/lab', icon: FlaskConical },
-  { key: 'ai', to: '/lab?assistant=chat', icon: BrainCircuit },
-  { key: 'experiments', to: '/experiments', icon: Beaker }
+  { key: 'lab', to: '/lab', art: 'lab-icon.webp' },
+  { key: 'ai', to: '/lab?assistant=chat', art: 'ai-icon.webp' },
+  { key: 'experiments', to: '/experiments', art: 'experiment-icon.webp' }
 ] as const;
 const steps = [
   { key: 'choose', icon: UtensilsCrossed },
@@ -40,18 +40,14 @@ export function HomePage() {
         <div className="hero-background" aria-hidden="true" />
         <div className="site-container hero-grid">
           <Reveal className="hero-copy">
-            <span className="hero-sparkle" aria-hidden="true"><Sparkles size={27} strokeWidth={1.3} /></span>
+            <div className="home-v2-wordmark" aria-hidden="true">Sauce<span>Lab</span></div>
             <h1 id="hero-title"><span>{t('landing.hero.headline')}</span>{' '}<em>{t('landing.hero.innovate')}</em></h1>
             <p className="hero-description">{t('landing.hero.description')}</p>
             <div className="hero-actions">
               <Link to="/products" className="button button-primary"><FlaskConical size={20} aria-hidden="true" />{t('landing.hero.start')}<ArrowRight className="directional-icon" size={19} aria-hidden="true" /></Link>
-              <Link to="/lab" className="button button-secondary"><PlayCircle size={19} aria-hidden="true" />{t('landing.hero.explore')}</Link>
+              <Link to="/lab" className="button button-secondary"><FlaskConical size={19} aria-hidden="true" />{t('landing.hero.explore')}</Link>
             </div>
-            <div className="hero-values">
-              <span><ChefHat aria-hidden="true" size={27} />{t('landing.hero.value1')}</span>
-              <span><Scale aria-hidden="true" size={27} />{t('landing.hero.value2')}</span>
-              <span><Sparkles aria-hidden="true" size={27} />{t('landing.hero.value3')}</span>
-            </div>
+
           </Reveal>
           <Reveal className="hero-visual"><HomeHeroComposition /></Reveal>
         </div>
@@ -59,10 +55,10 @@ export function HomePage() {
 
       <section className="site-container feature-section" aria-label={t('landing.features.label')}>
         <div className="feature-grid">
-          {features.map(({ key, to, icon: Icon }) => (
+          {features.map(({ key, to, art }) => (
             <Reveal key={key}>
               <Link to={to} className={`feature-card feature-${key}`}>
-                <span className="feature-icon"><Icon size={50} strokeWidth={1.35} aria-hidden="true" /></span>
+                <img className="feature-art" src={`/home-v2/${art}`} alt="" width="132" height="132" />
                 <div className="feature-content"><h2>{t(`landing.features.${key}.title`)}</h2><p>{t(`landing.features.${key}.description`)}</p></div>
                 <span className="feature-arrow" aria-hidden="true"><ArrowRight size={18} /></span>
                 <span className="planned-label">{t('planned')}</span>
@@ -72,6 +68,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <h2 className="home-v2-discover">{t('landing.features.label')}</h2>
       <section className="site-container home-promo-section" aria-label={t('landing.features.label')}>
         <Reveal className="home-promo-grid">
           <article className="home-product-promo">

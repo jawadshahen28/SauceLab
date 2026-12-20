@@ -4,7 +4,7 @@ import { SavedRecipeLoader } from '../features/my-lab/SavedRecipeLoader';
 import { useState } from 'react';
 import { ArrowRight, CirclePlay, ArrowDown, Check, FlaskConical, Info, Lightbulb, Sparkles, WandSparkles, X, Beef, Sandwich, Salad, Utensils } from 'lucide-react';
 import { Link, useSearchParams } from 'react-router';
-import { Trans, useTranslation } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { ingredientKey } from '@saucelab/shared';
 import { useMixture } from '../features/lab/mixtureContext';
 import { useIngredientName } from '../features/lab/ingredientName';
@@ -25,6 +25,8 @@ import { useRecipeApplication } from '../features/lab/useRecipeApplication';
 import { AssistantDrawer } from '../features/assistant/AssistantDrawer';
 import '../styles/lab-redesign.css';
 import '../styles/lab-final.css';
+import { LabV2Masthead } from '../features/lab/LabV2Masthead';
+import '../features/lab/lab-v2.css';
 
 type ProductPairing = NonNullable<LabIngredient['product']>['pairings'][number];
 
@@ -140,7 +142,7 @@ function InteractiveLabWorkspace() {
   }
 
   return (
-    <section className="interactive-lab sl-final" aria-labelledby="lab-title">
+    <section className="interactive-lab sl-final sl-lab-v2" aria-labelledby="lab-title">
       <div className="lab-atmosphere" aria-hidden="true" />
       <ExperimentLoader locked={Boolean(locked)} onApply={application.start} />
       <SavedRecipeLoader locked={Boolean(locked)} onApply={application.start} />
@@ -155,16 +157,8 @@ function InteractiveLabWorkspace() {
         {application.status.error && <p role="alert">{t(`assistant.errors.${application.status.error}`)}</p>}
         {application.busy ? <button type="button" disabled={application.status.phase === 'cancelling'} onClick={application.cancel}>{t('assistant.application.cancel')}</button> : <button type="button" onClick={application.dismiss}>{t('assistant.application.dismiss')}</button>}
       </aside>}
+      <LabV2Masthead />
       <div className="lab-container">
-        <div className="lab-page-heading">
-          <div>
-            <p className="eyebrow"><FlaskConical size={15} aria-hidden="true" />{t('lab.eyebrow')}</p>
-            <h1 id="lab-title"><Trans i18nKey="lab.title" components={{ em: <em /> }} /></h1>
-            <p>{t('lab.intro')}</p>
-          </div>
-
-        </div>
-
         <nav className="lab-mobile-jumps" aria-label={t('lab.workflow')}>
           <a href="#lab-shelf">{t('lab.jumpIngredients')}</a>
           <a href="#lab-workbench">{t('lab.jumpBowl')}</a>

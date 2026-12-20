@@ -38,6 +38,17 @@ after(async()=>{if(proxy)await new Promise<void>(done=>proxy.close(()=>done()));
 test('real streamed uploads inspect MP4/WebM/MOV, convert MOV, extract duration and actual JPEG frames',async()=>{
  for(const format of ['mp4','webm','mov','live.webm']){const video=await uploaded(format);assert.equal(video.format,format==='webm'?'webm':'mp4');assert.ok(Math.abs(video.durationSeconds-4)<.2);assert.ok(video.bytes>0);assert.ok(video.url.startsWith('/api/experiment-media/'));const thumb=await call(video.thumbnail.slice(4));assert.equal(thumb.status,200);assert.equal(Buffer.from(await thumb.arrayBuffer()).subarray(0,3).toString('hex'),'ffd8ff');assert.equal((await call(video.url.slice(4),'GET',undefined,null)).status,401);assert.equal((await call('/admin/experiment-media/'+video.id,'DELETE',{})).status,200);}
 });
+test('published live media has a build-bundled Range fallback when local upload storage is absent',async()=>{
+ const mediaId='0a5ba30e-4deb-4a79-9ec9-6e396cb06240';
+ await ExperimentMediaModel.create({mediaId,kind:'video',format:'mp4',bytes:12293762,durationSeconds:15.062,uploadedAt:'2026-12-14T15:51:11.252Z',ownerId:admin.id,references:[],state:'ready'});
+ const row=await create(mediaId,true);
+ const video=await call('/experiment-media/'+mediaId+'/video','GET',undefined,null,{Range:'bytes=0-31'});
+ assert.equal(video.status,206);assert.equal(video.headers.get('content-range'),'bytes 0-31/12293762');assert.equal((await video.arrayBuffer()).byteLength,32);
+ const thumbnail=await call('/experiment-media/'+mediaId+'/thumbnail','GET',undefined,null);
+ assert.equal(thumbnail.status,200);assert.equal(Buffer.from(await thumbnail.arrayBuffer()).subarray(0,3).toString('hex'),'ffd8ff');
+ await call('/admin/experiments/'+row.id,'DELETE',{version:row.web!.version});
+ await ExperimentMediaModel.deleteOne({mediaId});
+});
 test('guests, non-admins, bad origins, bad CSRF, fake file types and oversized uploads are rejected',async()=>{
  assert.equal((await call('/admin/experiment-media','POST',fixtures.mp4,null)).status,401);assert.equal((await call('/admin/experiment-media','POST',fixtures.mp4,user)).status,403);
  assert.equal((await call('/admin/experiment-media','POST',fixtures.mp4,admin,{Origin:'https://untrusted.invalid'})).status,403);assert.equal((await call('/admin/experiment-media','POST',fixtures.mp4,admin,{'X-CSRF-Token':''})).status,403);

@@ -26,7 +26,7 @@ export function useProductDetailData(product: Product) {
       </li>;
     })}</ul>
     {product.nutritionData.original && product.nutritionData.original.basisGrams !== 100 && <details className="product-original-nutrition"><summary>{t('catalog.information.originalLabelBasis', { amount: format.format(product.nutritionData.original.basisGrams) })}</summary>
-      <p>{t('catalog.information.originalLabelBasis', { amount: format.format(product.nutritionData.original.basisGrams) })}</p>
+
       <ul>{([
         ['energyKcal', 'kcal'],
         ['proteinG', 'g'],
@@ -45,7 +45,7 @@ export function useProductDetailData(product: Product) {
     : <>
       {product.ingredientLabels.labels.map((label) => <div className="product-ingredient-label" key={label.language}>
         <strong>{t(`catalog.information.labelLanguages.${label.language}`)}</strong>
-        <ul>{label.items.map((item, index) => <li key={`${index}:${item}`}>{item}</li>)}</ul>
+        <ul dir={label.language === 'ar' ? 'rtl' : 'ltr'} lang={label.language}>{label.items.map((item, index) => <li key={`${index}:${item}`}>{item}</li>)}</ul>
         <small>{label.source.statuses.map((status) => t(`catalog.information.dataStatus.${status}`)).join(' · ')}</small>
       </div>)}
       <p className="product-data-disclaimer">{product.ingredientLabels.status === 'conflicting_label' ? t('catalog.information.conflictingIngredients') : t('catalog.information.ingredientDisclaimer')}</p>

@@ -72,6 +72,18 @@ test('explicit transient failure retries once with same model; repeated failure 
   }
 });
 
+test('a slow transient 503 can complete before the per-attempt deadline and recover once', async () => {
+  let calls = 0;
+  const provider = createGeminiProvider({ apiKey: 'secret-fixture', attemptTimeoutMs: 150, retryDelayMs: 1,
+    fetch: async () => {
+      calls++;
+      await new Promise(resolve => setTimeout(resolve, 40));
+      return calls === 1 ? Response.json({ error: { status: 'UNAVAILABLE' } }, { status: 503 }) : response();
+    } });
+  assert.deepEqual(await provider.respond({ request, context }, AbortSignal.timeout(500)), reply);
+  assert.equal(calls, 2);
+});
+
 test('timeout, abort and network failures never leak diagnostics or trigger blind retries', async () => {
   let calls = 0;
   const provider = createGeminiProvider({ apiKey: 'secret-fixture', attemptTimeoutMs: 5, fetch: async (_url, init) => { calls++; await new Promise<void>((_resolve, reject) => { init!.signal!.addEventListener('abort', () => reject(new Error('secret-fixture')), { once: true }); }); return response(); } });

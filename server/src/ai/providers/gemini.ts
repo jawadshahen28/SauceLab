@@ -79,7 +79,10 @@ export function createGeminiProvider(options: { apiKey: string; model?: string; 
       const body = JSON.stringify(geminiRequestBody(request, context));
       if (Buffer.byteLength(body) > 160000) throw new AIServiceError('AI_CONTEXT_UNAVAILABLE');
       for (let attempt = 0; attempt < 2; attempt++) {
-        const deadline = AbortSignal.timeout(options.attemptTimeoutMs ?? 15000), combined = AbortSignal.any([signal, deadline]);
+        // The free-tier endpoint has returned valid structured optimization
+        // responses after 20+ seconds, and transient 503s after ~25 seconds.
+        // Keep at most two attempts, but let either response reach the retry path.
+        const deadline = AbortSignal.timeout(options.attemptTimeoutMs ?? 30000), combined = AbortSignal.any([signal, deadline]);
         try {
           // The key is only an HTTPS header, never a URL, log, response or browser variable.
           const response = await transport(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -91,7 +94,7 @@ export function createGeminiProvider(options: { apiKey: string; model?: string; 
             // Only explicit 500/503 responses receive one retry. No quota/key/model/network/timeout retries.
             if (attempt === 0 && [500, 503].includes(response.status) && Number(response.headers.get('retry-after') ?? 0) <= 1) {
               await response.body?.cancel();
-              await new Promise<void>((resolve, reject) => { const timer = setTimeout(done, options.retryDelayMs ?? 300); function done() { signal.removeEventListener('abort', abort); resolve(); } function abort() { clearTimeout(timer); reject(new AIServiceError('AI_TIMEOUT')); } signal.addEventListener('abort', abort, { once: true }); if (signal.aborted) abort(); });
+              await new Promise<void>((resolve, reject) => { const timer = setTimeout(done, options.retryDelayMs ?? 1000); function done() { signal.removeEventListener('abort', abort); resolve(); } function abort() { clearTimeout(timer); reject(new AIServiceError('AI_TIMEOUT')); } signal.addEventListener('abort', abort, { once: true }); if (signal.aborted) abort(); });
               continue;
             }
             const details = await readBounded(response, combined).catch(() => null);

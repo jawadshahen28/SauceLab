@@ -1,7 +1,7 @@
 import {test,expect,type Page} from '@playwright/test';
 import {seedProducts,unknownIngredientLabelData,type Product} from '@saucelab/shared';
 import {readFileSync,mkdirSync} from 'node:fs';
-const directory='docs/screenshots/product-details';mkdirSync(directory,{recursive:true});
+const directory='docs/screenshots/details-v2-004-1/products';mkdirSync(directory,{recursive:true});
 const copy=(language:string)=>JSON.parse(readFileSync(`client/src/locales/${language}/translation.json`,'utf8'));
 async function fixtures(page:Page,products:Product[]=[...seedProducts]){
  await page.route('**/api/auth/me',route=>route.fulfill({status:401,json:{error:{code:'UNAUTHENTICATED'}}}));
@@ -40,9 +40,9 @@ for(const language of ['en','ar','tr'])test(`ten original product details and ex
 
 test('provenance, conflicting lists, original basis and all supplied measured fields remain available',async({page})=>{
  await fixtures(page);await page.goto('/products/amba');await expect(page.locator('.product-ingredient-label')).toHaveCount(2);await expect(page.locator('.pd-ingredients')).toContainText('conflict');await expect(page.locator('.product-allergen-evidence')).toContainText('precautionary warning');
- await page.goto('/products/barbecue');const original=page.locator('.product-original-nutrition');await original.locator('summary').click();await expect(original).toContainText('35 g');await expect(original).toContainText('45 kcal');
+ await page.goto('/products/barbecue');await page.getByRole('tab').nth(2).click();const original=page.locator('.product-original-nutrition');await original.locator('summary').click();await expect(original).toContainText('35 g');await expect(original).toContainText('45 kcal');
  await page.goto('/products/mustard');await expect(page.locator('.product-nutrition-data > ul > li').first()).toContainText('Requires review');
- await page.goto('/products/mayonnaise');await expect(page.locator('.product-nutrition-data > ul > li').nth(1)).toContainText('Not supplied');await page.locator('.pd-data-notes > summary').click();await expect(page.locator('.pd-data-notes')).toContainText('not independently verified');
+ await page.goto('/products/mayonnaise');await page.getByRole('tab').nth(2).click();await expect(page.locator('.product-nutrition-data > ul > li').nth(1)).toContainText('Not supplied');await page.locator('.pd-data-notes > summary').click();await expect(page.locator('.pd-data-notes')).toContainText('not independently verified');
  const measured=structuredClone(seedProducts[2]!);const date='2026-12-12T10:00:00.000Z';measured.sensoryProfile={kind:'human-rating',scale:'0-10',sweetness:2,saltiness:3,sourness:4,spiciness:5,creaminess:null,source:'Isolated human-rating fixture',recordedAt:date};measured.measuredPh={value:5.4,unit:'pH',method:'Isolated method',source:'Isolated fixture',measuredAt:date};measured.colorMeasurement={space:'CIELAB',l:60,a:4,b:9,illuminant:'D65',instrument:'Isolated instrument',source:'Isolated fixture',measuredAt:date};measured.textureObservations=[{kind:'observation',description:'Isolated texture observation',source:'Isolated fixture',recordedAt:date}];measured.price={amount:2.5,currency:'USD',basis:'per-package',source:'Isolated price fixture',verifiedAt:null};
  await fixtures(page,seedProducts.map(p=>p.id===measured.id?measured:p));await page.goto('/products/hot-chili');await expect(page.locator('.pd-sensory-data')).toContainText('Human rating');await expect(page.locator('.pd-sensory-data')).toContainText('Isolated human-rating fixture');await expect(page.locator('.pd-ph')).toContainText('5.4 pH');await expect(page.locator('.pd-color')).toContainText('CIELAB: L 60, a 4, b 9');await expect(page.locator('.pd-texture')).toContainText('Observation');await expect(page.locator('.pd-price')).toContainText('$2.50');
 });

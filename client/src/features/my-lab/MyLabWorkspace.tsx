@@ -65,9 +65,9 @@ export function MyLabWorkspace() {
     if (auth.status === 'loading')
         return <PageLoader />;
     if (auth.status === 'error')
-        return <section className="ml-page"><p role="alert">{tr('error')}</p><button onClick={auth.retry}>{tr('retry')}</button></section>;
+        return <section className="ml-page mlv2 mlv2-guest"><p role="alert">{tr('error')}</p><button onClick={auth.retry}>{tr('retry')}</button></section>;
     if (!auth.user)
-        return <section className="ml-page"><h1>{tr('title')}</h1><p>{tr('signInNote')}</p><Link to="/login?returnTo=/my-lab">{t('auth.signIn')}</Link></section>;
+        return <section className="ml-page mlv2 mlv2-guest"><h1>{tr('title')}</h1><p>{tr('signInNote')}</p><Link to="/login?returnTo=/my-lab">{t('auth.signIn')}</Link></section>;
     return <><MyLabVisual locale={i18n.resolvedLanguage ?? 'en'} title={<Trans i18nKey="myLab.styledTitle" components={{em:<em/>}}/>} name={auth.user.restaurant?.businessName ?? auth.user.name} restaurant={auth.user.accountType === 'restaurant'} {...(auth.user.restaurant?.city ? { location: auth.user.restaurant.city } : {})} recipes={visual} experiments={null} savings={null} activities={recipes.slice(0, 5).map(r => ({ id: r.id, title: r.name, detail: tr(r.version > 1 ? 'updated' : 'saved'), time: new Date(r.updatedAt).toLocaleDateString(i18n.resolvedLanguage) }))} t={tr} busy={busy} onOpen={id => void navigate('/lab?recipe=' + id)} onFavorite={id => void run(async () => { const r = recipes.find(r => r.id === id)!; await api.updateRecipe(id, { favorite: !r.favorite }); })} onDuplicate={id => void run(() => api.duplicateRecipe(id))} onEdit={id => setEdit(recipes.find(r => r.id === id)!)} onDelete={id => setRemove(recipes.find(r => r.id === id)!)} onCompare={id => setCompare(old => old.includes(id) ? old : old.length < 2 ? [...old, id] : [id])} onManage={() => { openBatch(1); }} onScale={openBatch} onBatch={() => openBatch(1)} onActivity={() => setActivity(true)}/>
  {(loading || error) && <aside className="ml-notice" role={error ? 'alert' : 'status'}>{tr(error ? 'error' : 'loading')}{error && <button onClick={() => setAttempt(n => n + 1)}>{tr('retry')}</button>}</aside>}
  {edit && <RecipeDialog title={tr('edit')} onClose={() => { if (!busy)

@@ -5,7 +5,7 @@ import { CatalogCard } from '../features/products/CatalogCard';
 import { productCategories, isProductCategory } from '../features/products/catalog';
 import { discoverProducts } from '../features/products/discovery';
 import { SupportingIngredients } from '../features/products/SupportingIngredients';
-import { Reveal } from '../components/Reveal';
+import { ProductsV2 } from '../features/products/ProductsV2';
 import { useCatalog } from '../features/products/catalogContext';
 import '../features/products/products-feature-strip.css';
 
@@ -17,6 +17,7 @@ export function ProductsPage() {
   const categoryParam = params.get('category');
   const category = isProductCategory(categoryParam) ? categoryParam : 'all';
   const filtered = discoverProducts(products, query, category);
+  const heroProducts = ['hot-chili', 'thousand-island', 'sweet-chili'].flatMap(id => products.filter(product => product.id === id));
   const active = query !== '' || category !== 'all';
   const categoryButtons = (className: string) => <div className={`category-filters ${className}`} role="group" aria-label={t('catalog.filterLabel')}>{(['all', ...productCategories] as const).map((item) => <button type="button" key={item} aria-pressed={category === item} onClick={() => update('category', item)}>{t(`catalog.categories.${item}`)}</button>)}</div>;
 
@@ -34,9 +35,7 @@ export function ProductsPage() {
     setParams(next, { replace: true });
   }
 
-  return <div className="products-page">
-    <section className="collection-hero products-redesign-hero" aria-labelledby="catalog-title"><div className="site-container collection-hero-grid"><Reveal className="collection-hero-copy"><h1 id="catalog-title"><Trans i18nKey="catalog.headline" values={{ brand: t('progress') }} components={{ brand: <em /> }} /></h1><p>{t('catalog.intro')}</p></Reveal><div className="collection-hero-art"><img className="products-hero-scene" src="/assets/products-redesign/products-hero-bowl.webp" alt="" width="1365" height="768" loading="eager" fetchPriority="high" /></div></div></section>
-    <div className="site-container catalog-content">
+  return <ProductsV2 heroProducts={heroProducts} title={<Trans i18nKey="catalog.headline" values={{ brand: t('progress') }} components={{ brand: <em /> }} />} intro={t('catalog.intro')}>
       <section className="discovery-controls" aria-label={t('catalog.discovery')}>
         <div className="products-toolbar-row">
           <div className="search-row"><div className="catalog-search"><Search size={17} aria-hidden="true" /><label className="sr-only" htmlFor="product-search">{t('catalog.searchLabel')}</label><input id="product-search" type="search" value={query} onChange={(event) => update('q', event.target.value)} placeholder={t('catalog.searchPlaceholder')} autoComplete="off" aria-controls="catalog-results" /></div><button type="button" className="clear-filters" onClick={clear} disabled={!active}><X size={14} aria-hidden="true" />{t('catalog.clearFilters')}</button></div>
@@ -55,6 +54,5 @@ export function ProductsPage() {
         <article><UtensilsCrossed size={42} strokeWidth={1.5} aria-hidden="true" /><div><h3>{t('catalog.redesign.versatileTitle')}</h3><p>{t('catalog.redesign.versatileText')}</p></div></article>
         <article><FlaskConical size={42} strokeWidth={1.5} aria-hidden="true" /><div><h3>{t('catalog.redesign.innovationTitle')}</h3><p>{t('catalog.redesign.innovationText')}</p></div></article>
       </section>
-    </div>
-  </div>;
+  </ProductsV2>;
 }

@@ -1,11 +1,252 @@
-/* Scoped to product detail only. Logical directions support Arabic. */
-.pd-page{--gold:#efc45e;--green:#63ee9c;--ink:#f5f2e8;--muted:#b9c1ae;color:var(--ink);background-color:#09130e;background-size:cover;background-position:center top;background-attachment:fixed;min-height:85vh;padding:12px 24px 36px;font-family:inherit}
-.pd-shell{max-width:1420px;margin:auto}.pd-page button{font:inherit;cursor:pointer}.pd-page button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.pd-back{display:flex;align-items:center;gap:9px;margin:0 0 12px;background:none;border:0;color:var(--gold);font-size:13px!important;padding:5px 0}.pd-page[dir=rtl] .pd-back svg,.pd-page[dir=rtl] .pd-secondary svg{transform:rotate(180deg)}
-.pd-hero{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);align-items:center;gap:clamp(28px,5vw,84px);margin-bottom:26px}.pd-stage{height:clamp(340px,26vw,430px);position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;border:1px solid #d0c16d;border-radius:28px;background:radial-gradient(ellipse at 15% 0%,#5d9d4560,transparent 48%),radial-gradient(ellipse at 94% 78%,#d99a3d50,transparent 42%),linear-gradient(135deg,#172b1b,#101b13 60%,#26301c);box-shadow:inset 0 0 40px #a7cf6525,0 10px 40px #0005}.pd-stage::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 -2px 14px #e7be4940}.pd-platform{position:absolute;bottom:15px;left:10%;width:80%;height:15%;border-radius:50%;background:radial-gradient(ellipse at 35% 20%,#807366,#403a30 48%,#241f1a 75%);border-bottom:9px solid #3b3025;box-shadow:0 16px 18px #0008}.pd-bottle{position:relative;z-index:2;height:86%;max-width:61%;object-fit:contain;margin-bottom:9%;filter:drop-shadow(7px 10px 8px #0008)}.pd-decoration{position:absolute;bottom:8%;width:84%;display:flex;align-items:flex-end;justify-content:space-between;z-index:1;pointer-events:none}.pd-decoration img{width:25%;height:80px;object-fit:contain;filter:drop-shadow(0 6px 5px #0008)}.pd-decoration img:nth-child(2){margin-inline-start:auto;width:17%}
-.pd-summary{min-width:0;max-width:670px}.pd-eyebrow{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:14px;letter-spacing:.04em}.pd-eyebrow span{border:1px solid #a87129;border-radius:999px;padding:5px 13px;letter-spacing:0;background:#57301450}.pd-summary h1{font-size:clamp(32px,3.2vw,54px);line-height:1.15;margin:14px 0 6px;font-weight:800}.pd-subtitle{color:#f2d78b;font-size:21px;font-style:italic}.pd-description{font-size:16px;line-height:1.65;color:#dddcd1;margin:12px 0 18px}.pd-facts{display:flex;gap:23px;align-items:stretch;padding:0 0 16px;border-bottom:1px solid #b3aa7240}.pd-facts>div+div{border-inline-start:1px solid #b3aa7240;padding-inline-start:22px}.pd-facts small{display:flex;align-items:center;gap:8px;font-size:13px;margin-bottom:7px;color:#eee8ca}.pd-facts strong{color:var(--gold);font-size:21px}.pd-pills{display:flex;flex-wrap:wrap;gap:8px}.pd-pills span{display:inline-flex;align-items:center;gap:6px;border:1px solid #b89a43;border-radius:999px;background:#3a391a66;color:#f1e1ad;padding:4px 12px;font-size:12px}.pd-pills svg{color:var(--gold)}.pd-pair-line{display:flex;align-items:center;gap:14px;margin-top:15px}.pd-pair-line b{color:#e9d48d;font-size:14px}.pd-actions{display:flex;flex-wrap:wrap;gap:15px;margin-top:20px}.pd-actions button{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 23px;border-radius:999px;min-width:170px;font-weight:700}.pd-primary{color:#fff;background:linear-gradient(180deg,#205a34,#103522);border:1px solid #74ffa6;box-shadow:inset 0 0 12px #5bed5840,0 0 16px #31d36b28}.pd-secondary{color:#f5d77e;border:1px solid #dcb452;background:#262717a0}.pd-actions button:hover{filter:brightness(1.15)}
-.pd-grid{display:grid;grid-template-columns:1.05fr 1.25fr .85fr .95fr;grid-template-areas:'ingredients nutrition allergens serving' 'ingredients nutrition color texture' 'pairing usage ph price';gap:14px;align-items:stretch}.pd-panel{min-width:0;padding:15px 19px;border:1px solid #777c4b70;border-radius:13px;background:linear-gradient(150deg,#293323e8,#101c15ed);box-shadow:inset 0 1px #cbd49a18}.pd-panel h2{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16px;color:#f3eddd}.pd-panel h2 svg{width:21px;height:21px;color:var(--gold);flex:none}.pd-panel-body{font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:#d8dbd0}.pd-panel-body p{margin:0}.pd-panel-body small{display:block;font-size:12px;color:var(--muted)}.pd-panel dl{margin:8px 0}.pd-panel dl>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px solid #c0ce9b25}.pd-panel dd{margin:0;color:#f8d77c;font-variant-numeric:tabular-nums;text-align:end}.pd-note{font-size:11px;line-height:1.5;color:#c4c7b3;margin-top:8px}.pd-green{border-color:#72b86090;background:radial-gradient(ellipse at 8% 0%,#4d8d343e,transparent 50%),linear-gradient(150deg,#223c24,#101e15);box-shadow:inset 0 0 18px #74c04d13}.pd-gold{border-color:#c6a149;background:radial-gradient(ellipse at 10% 0%,#9e6a273a,transparent 60%),#21251a}.pd-muted{color:var(--muted)}.pd-warning{display:flex;gap:10px;align-items:center;background:#30281790;border-inline-start:2px solid var(--gold);padding:12px 16px;font-size:13px;color:#f2d99e;margin-top:16px}.pd-ingredients{grid-area:ingredients}.pd-nutrition{grid-area:nutrition}.pd-allergens{grid-area:allergens}.pd-serving{grid-area:serving}.pd-color{grid-area:color}.pd-texture{grid-area:texture}.pd-pairing{grid-area:pairing}.pd-usage{grid-area:usage}.pd-ph{grid-area:ph}.pd-price{grid-area:price}
-@media(max-width:1050px){.pd-hero{gap:26px}.pd-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:'ingredients nutrition' 'allergens serving' 'color texture' 'pairing usage' 'ph price'}}@media(max-width:650px){.pd-page{padding:12px 14px 24px;background-attachment:scroll}.pd-hero{grid-template-columns:1fr;gap:20px}.pd-stage{height:330px}.pd-grid{display:flex;flex-direction:column;gap:10px}.pd-summary h1{font-size:34px}.pd-actions button{flex:1;min-width:135px;padding:12px}.pd-facts{flex-wrap:wrap}.pd-facts>div+div{padding-inline-start:12px}.pd-pair-line{flex-wrap:wrap}.pd-panel{padding:14px}}
+/* The existing header and footer take on the approved V2 palette only on this route. */
+.app-shell:has(.pdv) {
+  --text: #281b18;
+  --muted: #65584d;
+  --line: #e6d2c1;
+  --gold: #a7803e;
+  --orange: #951127;
+  --wine: #870d21;
+  --red: linear-gradient(#b71a32, #80071b);
+  color: var(--text);
+  color-scheme: light;
+  background: #fcf4ec url("./assets/silk.svg") center top / 100% clamp(590px, 56.2vw, 905px) no-repeat;
 
-/* Integration refinements are scoped here; listing/shared catalog styles stay untouched. */
-.pd-page{padding-top:4px}.pd-page .pd-back{font-size:11px!important;padding-block:2px;margin-bottom:6px}.pd-page .pd-panel h2{font-weight:750}.pd-page .pd-nutrition-source{font-size:10px;color:#cfbf85;margin-bottom:5px}.pd-page .product-nutrition-data li>small.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;padding:0;clip-path:inset(50%)}
-.pd-page *{box-sizing:border-box}.pd-page a{text-decoration:none}.pd-page a:focus-visible,.pd-page summary:focus-visible{outline:2px solid var(--green);outline-offset:4px}.pd-page .pd-stage{width:100%;max-width:460px;justify-self:center;margin:0;height:410px}.pd-stage figcaption{position:absolute;inset-inline:14px;bottom:5px;color:#c3c8ac;font-size:8px;line-height:1.3;text-align:center;z-index:3}.pd-page .pd-bottle{width:61%;max-width:61%;height:87%;margin-bottom:9%}.pd-bottle>img{width:100%;height:100%;object-fit:contain;display:block}.pd-page .pd-platform{bottom:24px;height:14%;background:radial-gradient(ellipse at 40% 10%,#8b816c80,transparent 60%),repeating-linear-gradient(12deg,#635a4910 0 2px,#b5ab9010 3px 4px),radial-gradient(ellipse,#756d59,#3c3529 70%);border-top:1px solid #c3b78c88;border-bottom:8px solid #3a3124;box-shadow:0 18px 16px #0009,inset 0 -4px 8px #1b1d1377}.pd-page .pd-decoration{bottom:10%;z-index:2;align-items:flex-end}.pd-page .pd-decoration img{width:28%;height:95px}.pd-page .pd-decoration img:nth-child(2){width:23%;height:75px;margin:0;align-self:flex-end}.pd-page .pd-decoration img:last-child{width:25%;height:85px}.pd-eyebrow{font-weight:600}.pd-subtitle{display:flex;align-items:center;gap:12px;justify-content:flex-start}.pd-subtitle::before,.pd-subtitle::after{content:'';width:42px;height:1px;background:#d4ae48}.pd-page[dir=rtl] .pd-subtitle{justify-content:flex-end}.pd-facts>div:first-child{flex:0 0 auto;max-width:40%}.pd-flavor{min-width:0;flex:1}.pd-flavor-tag{display:inline-flex;padding:3px 10px;border:1px solid #81b65e88;border-radius:20px;background:#27482466;color:#d3e8b3;font-size:11px}.pd-sensory-data{color:#aebca6;font-size:10px;line-height:1.5;margin-top:6px}.pd-sensory-data small{font-size:9px}.pd-pair-line{flex-wrap:wrap;gap:10px}.pd-pair-line>b{display:inline-flex;align-items:center;gap:7px;flex-shrink:0}.pd-pairing-note{font-size:10px;margin-top:8px;max-width:600px}.pd-actions a{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:12px 23px;border-radius:999px;min-width:170px;font-weight:700;font-size:14px}.pd-actions a:hover{filter:brightness(1.15)}.pd-page .pd-grid{grid-template-columns:1.05fr 1.25fr .85fr .95fr;gap:14px}.pd-page .pd-grid>.pd-panel{padding:14px 16px;min-height:88px}.pd-page .pd-panel-body{font-size:12px;line-height:1.6}.pd-page .pd-panel h2{font-size:15px;line-height:1.4;gap:8px}.pd-page .pd-panel h2>span{display:flex;flex:none}.pd-page .pd-panel-body small{font-size:10px}.pd-page .pd-pills span{padding:4px 9px;font-size:11px}.pd-page .product-nutrition-data li{gap:1px 8px;padding-block:5px;border-color:#7e93562a}.pd-page .product-nutrition-data li>small{font-size:9px;line-height:1.3}.pd-page .product-nutrition-data li>span{font-weight:650}.pd-page .product-nutrition-data>p{font-size:11px;margin:0 0 5px}.pd-page .product-data-disclaimer{font-size:10px;line-height:1.55;margin-top:8px}.pd-page .product-ingredient-label{margin-bottom:8px}.pd-page .product-ingredient-label>strong{font-size:10px}.pd-page .product-ingredient-label li{font-size:11px}.pd-page .product-allergen-evidence{font-size:11px;margin-top:9px}.pd-ingredients .pd-panel-body{max-height:255px;overflow:auto;scrollbar-width:thin;scrollbar-color:#879c5c #142119}.pd-page .pd-data-notes,.pd-page .product-original-nutrition{font-size:10px;margin-top:8px;color:#c8c4a5;line-height:1.5}.pd-page summary{cursor:pointer;color:#e0c67e}.pd-provenance{font-size:10px;color:#a7b59f;line-height:1.6;margin:12px 0 0}.pd-warning p{margin:0}.pd-warning svg{flex:none}.pd-page .pd-warning{font-size:11px;padding:10px 14px;line-height:1.6}.pd-summary h1{overflow-wrap:anywhere}.pd-description{font-size:15px}.pd-page .pd-grid .pd-panel-body p+small{margin-top:6px}@media(min-width:1600px){.pd-page{padding-top:14px}.pd-summary h1{font-size:54px}}@media(max-width:1050px){.pd-page .pd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pd-page .pd-stage{height:370px}.pd-actions a{padding:11px 17px;min-width:150px}}@media(max-width:650px){.pd-page .pd-stage{height:340px;max-width:420px}.pd-page .pd-grid{display:flex}.pd-page .pd-grid>.pd-panel{padding:14px 16px}.pd-actions{gap:9px}.pd-actions a{flex:1;min-width:135px;padding:12px 9px;font-size:12px}.pd-description{font-size:14px}.pd-eyebrow{font-size:12px}.pd-stage figcaption{font-size:8px}.pd-page .pd-bottle{margin-bottom:11%}.pd-ingredients .pd-panel-body{max-height:280px}.pd-page .pd-summary h1{font-size:33px}.pd-facts{gap:14px}.pd-facts>div+div{padding-inline-start:14px}.pd-facts strong{font-size:17px}.pd-subtitle{font-size:17px}.pd-pairing-note{font-size:10px}.pd-page .pd-panel-body{font-size:13px}}
+  & :focus-visible:not(main) { outline: 3px solid #9b1529; outline-offset: 3px; }
+  & > .site-header { display: flow-root; background: transparent; border: 0; backdrop-filter: none; }
+  & .header-inner {
+    width: min(88.5%, 1430px);
+    min-height: 44px;
+    margin-block: 5px;
+    gap: 8px;
+    padding: 3px 14px;
+    border-radius: 999px;
+    background: #fffaf5fa;
+    border: 1px solid #eddfd3;
+    box-shadow: 0 4px 14px #68281d14;
+  }
+  & .brand-lockup, & .header-actions { gap: 10px; }
+  & .brand-name { font-size: 21px; color: #211e1b; }
+  & .brand-tagline { color: #69594c; font-size: 7px; margin: 0; }
+  & .brand-divider { background: #bda27e; height: 27px; }
+  & .progress-logo { width: 68px; height: 35px; }
+  & .nav-link { padding: 5px 9px; gap: 5px; font-size: 12px; color: #392e26; }
+  & .nav-link svg { color: var(--wine); width: 15px; height: 15px; }
+  & .nav-link.is-active { color: #fff; background: var(--red); box-shadow: 0 3px 9px #7d112329; }
+  & .nav-link.is-active svg { color: inherit; }
+  & .nav-link:hover, & .mobile-navigation > a.active { color: var(--wine); background: #f1e2cd; }
+  & .language-switcher { padding: 2px; background: #fff; }
+  & .language-button { min-height: 23px; padding: 3px 6px; color: #51473c; }
+  & .language-button[aria-pressed=true] { color: white; background: var(--wine); border-radius: 7px; text-shadow: none; }
+  & :is(.account-dropdown, .mobile-navigation, .menu-toggle, .account-toggle) { background: #fffaf1; color: #392e26; border-color: #dac4a3; }
+  & :is(.sign-in, .account-dropdown a, .account-dropdown button, .mobile-navigation > a) { color: #592c2c; }
+  & .mobile-menu-layer { inset-block-start: 57px; height: calc(100dvh - 57px); }
+  & .catalog-source-notice { background: #f3e5cc; color: #755225; border-color: #d9bf94; }
+  & .catalog-source-notice button { color: var(--wine); }
+  & > .site-footer { background: #f5ead8; color: #514334; border-color: #ddc7a4; }
+  & :is(.footer-intro > p, .footer-navigation a, .preview-note, .footer-bottom) { color: #6b5743; border-color: #ddc7a4; }
+}
+
+/* Keep the presentation on the right, including in RTL. */
+.pdv { color: #281b18; overflow-x: clip; line-height: 1.5; padding-bottom: 32px; }
+.pdv-wrap { width: min(88%, 1440px); margin: auto; }
+.pdv-hero {
+  --stage: clamp(320px, 31.6vw, 482px);
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+}
+.pdv-copy { padding: 24px 5% 24px 3%; min-width: 0; }
+.pdv-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 15px;
+  color: white;
+  background: linear-gradient(110deg, #bd8135, #86501b);
+  border-radius: 30px;
+  font-weight: 650;
+  font-size: clamp(12px, 1vw, 16px);
+}
+.pdv h1 { font-size: clamp(30px, 3vw, 50px); line-height: 1.2; margin: 5px 0; font-weight: 800; color: #1a1110; }
+.pdv[dir=ltr] h1 { letter-spacing: -.035em; }
+.pdv-subtitle { font-weight: 600; font-size: clamp(14px, 1.26vw, 20px); }
+.pdv-subtitle bdi { font-weight: 450; }
+.pdv .pd-description { margin: 10px 0 15px; font-size: clamp(14px, 1.2vw, 19px); }
+.pdv .pd-pairing {
+  padding-top: clamp(11px, 1.15vw, 19px);
+  border-top: 1px solid #e4ccba9c;
+  display: flex;
+  gap: clamp(6px, 1vw, 18px);
+  align-items: stretch;
+  font-size: clamp(12px, 1.1vw, 17px);
+  line-height: 1.35;
+}
+.pdv .pd-pairing > *, .pdv-actions a, .pdv-tabs button, .pdv-related a, .pdv h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+}
+.pdv .pd-pairing > * { flex: 1; justify-content: center; }
+.pdv .pd-pairing span {
+  padding: 7px;
+  border-radius: 12px;
+  background: #fffaf5ba;
+  border: 1px solid #eddfd3;
+  box-shadow: 0 2px 5px #68281d08;
+}
+.pdv svg { flex-shrink: 0; }
+.pdv :is(.pd-pairing, .pdv-tabs, .pdv-related, .pdv-facts, .pd-allergens) svg { color: var(--wine); }
+.pdv-actions, .pdv-panel, .pdv-row a, .pdv-tabs, .pdv-carousel button {
+  background: linear-gradient(145deg, #fffdf9eb, #faeee3ed);
+  border: 1px solid #eddfd3;
+  border-radius: 16px;
+  box-shadow: 0 6px 14px #68281d0d, inset 0 1px #fff;
+}
+.pdv-actions { display: flex; margin-top: clamp(14px, 1.45vw, 24px); padding: 11px; gap: 8px; }
+.pdv-actions a { flex: 1; justify-content: center; text-align: center; border-radius: 10px; font-size: clamp(13px, 1.2vw, 18px); min-height: clamp(42px, 3.6vw, 56px); }
+.pdv-actions .pd-back { color: var(--wine); }
+.pdv-actions .pd-primary, .pdv-tabs button[aria-selected=true] { background: var(--red); color: #fff; box-shadow: 0 3px 8px #80071b21; }
+.pdv-actions .pd-primary:hover { background: #76081a; }
+.pdv .pd-back:hover, .pdv-tabs button[aria-selected=false]:hover { background-color: #eedaca; }
+
+.pdv-scene {
+  display: grid;
+  justify-items: center;
+  padding-block: 14px calc(var(--stage) * .14);
+}
+.pdv .pd-bottle {
+  position: relative;
+  width: min(94%, var(--stage));
+  height: var(--stage);
+}
+.pdv-stone {
+  position: absolute;
+  top: 98%;
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  /* Show only x=50–100%, y=17–37% of the sprite, preserving the approved stone perspective. */
+  aspect-ratio: 1 / .272;
+  background: url("./assets/food.png") 100% 21.25% / 200% 500% no-repeat;
+  filter: drop-shadow(0 6px 5px #58250e24);
+}
+.pdv .pd-bottle img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  bottom: 1%;
+  object-fit: contain;
+  object-position: center bottom;
+  filter: drop-shadow(4px 7px 5px #33170e42);
+}
+/* Align the original photos by their visible edges and leave the cap clear of the header. */
+.pdv .pd-bottle:is([data-product=barbecue], [data-product=sweet-chili], [data-product=thousand-island]) img { height: 97%; }
+.pdv .pd-bottle[data-product=mexicano] img { bottom: -2%; }
+.pdv .pd-bottle:is([data-product=mayonnaise], [data-product=mustard]) img { bottom: -.5%; }
+.pdv-carousel svg { width: 19px; height: 19px; }
+
+/* Information tabs and related catalog links */
+.pdv .product-information { position: relative; font-size: clamp(13px, 1.12vw, 18px); overflow-wrap: anywhere; }
+.pdv-tabs { width: 63%; display: flex; gap: 3px; border-radius: 14px 14px 0 0; padding: 3px; border-bottom: 0; }
+.pdv[dir=rtl] .pdv-tabs { margin-inline-start: auto; }
+.pdv-tabs button { flex: 1; justify-content: center; font-size: clamp(12px, 1.08vw, 17px); padding: 4px 3px; border-radius: 8px; }
+.pdv-tabs button[aria-selected=true] svg { color: inherit; }
+.pdv-panel { padding: clamp(16px, 1.6vw, 28px); min-height: 110px; }
+.pdv-about {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30% minmax(0, 1fr);
+  gap: 4%;
+  padding: clamp(12px, 1.1vw, 18px) clamp(16px, 1.6vw, 28px);
+}
+.pdv h2 { font-size: 1.17em; font-weight: 700; }
+.pdv-about h2::after { content: ""; position: absolute; inset-inline-start: 0; bottom: 0; width: 46px; height: 2px; background: #cc9844; }
+.pdv-about h2 { position: relative; margin-bottom: 5px; padding-bottom: 3px; }
+.pdv-facts {
+  padding: 4px 14px;
+  line-height: 1.35;
+  border: 1px solid #fff;
+  background: #faf0e6;
+  box-shadow: 0 3px 6px #68281d12;
+  border-radius: 11px;
+  font-size: .95em;
+}
+.pdv-facts > div { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding-block: 2px; }
+.pdv-facts > div + div { border-block-start: 1px solid #eadbca; }
+.pdv-facts svg { grid-row: 1 / 3; }
+.pdv-facts dd, .pdv-record dt { font-weight: 650; }
+.pdv-related { margin: 8px auto 22px; }
+.pdv-related header, .pdv-carousel { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pdv-related header a { font-size: .95em; color: var(--wine); }
+.pdv-related header a:hover { text-decoration: underline; }
+.pdv-carousel { margin-top: 7px; padding-inline: 5px; }
+.pdv-carousel button { flex-shrink: 0; display: grid; place-items: center; width: 30px; height: 30px; }
+.pdv-row { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.pdv-row a { justify-content: center; gap: 6%; padding: 3px 6px; line-height: 1.3; border-radius: 12px; }
+.pdv-row img { height: clamp(41px, 3.8vw, 63px); width: 23%; object-fit: contain; }
+.pdv-row a:hover, .pdv-carousel button:hover { border-color: #ac6a51; color: var(--wine); }
+.pdv .pd-allergens { background: #fcf4ec; }
+.pdv .pd-allergens, .pdv-record { border-top: 1px solid var(--line); padding: 16px 4px; }
+.pdv .pd-allergens h2 { margin-bottom: 6px; }
+.pdv .pd-ingredients { display: block; }
+.pdv .product-ingredient-label { background: transparent; border: 0; padding: 0; }
+.pdv :is(.product-ingredient-label > strong, .product-nutrition-data li strong, .product-nutrition-data li > span, .product-nutrition-data p, .product-original-nutrition ul, .product-allergen-evidence) { font-size: inherit; color: inherit; }
+.pdv :is(.product-ingredient-label > small, .product-data-disclaimer, .product-nutrition-data li small, .pdv-note, .pd-nutrition-source, .pdv-record small) { display: block; font-size: .94em; color: var(--muted); margin-block-start: 6px; }
+.pdv .product-nutrition-data li strong { font-weight: 600; }
+.pdv .product-original-nutrition ul li { display: block; }
+.pdv summary { cursor: pointer; font-weight: 650; color: var(--wine); }
+.pdv .pd-data-notes, .pdv .pd-usage p + h2 { margin-top: 13px; }
+.pdv-record dl { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; margin: 14px 0; }
+
+@media (min-width: 1000px) {
+  .pdv[dir=rtl] .pd-pairing > * { min-height: 42px; }
+}
+@media (min-width: 1000px) and (max-width: 1280px) {
+  .app-shell:has(.pdv) {
+    & .desktop-nav { display: flex; gap: 1px; }
+    & .menu-toggle:not([aria-expanded=true]), & .sign-in span, & .site-header:has(.menu-toggle[aria-expanded=true]) .desktop-nav { display: none; }
+    & .brand-lockup, & .header-actions { gap: 6px; }
+    & .nav-link { font-size: 11px; padding-inline: 6px; gap: 4px; }
+  }
+}
+@media (max-width: 1060px) {
+  .app-shell:has(.pdv) .header-inner, .pdv-wrap { width: 94%; }
+}
+@media (max-width: 999px) {
+  .pdv-copy { padding-inline: 0; }
+  .pdv-tabs { width: 100%; }
+  .pdv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pdv-row a:nth-child(n+3) { display: none; }
+}
+@media (max-width: 700px) {
+  .app-shell:has(.pdv) { background-size: auto 420px; }
+  .app-shell:has(.pdv) .header-inner { padding-inline: 9px; }
+  .app-shell:has(.pdv) .progress-logo { width: 53px; height: 33px; }
+  .pdv-hero { --stage: 288px; grid-template-columns: 1fr; }
+  .pdv-scene { grid-row: 1; }
+  .pdv-copy { padding: 6px 0 8px; text-align: center; }
+  .pdv .pd-pairing span { flex-direction: column; gap: 3px; }
+  .pdv-actions { padding: 7px; }
+  .pdv-actions a { padding: 5px; gap: 5px; }
+  .pdv-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 9px; }
+  .pdv-tabs button { min-height: 42px; font-size: 13px; }
+  .pdv-about { grid-template-columns: 1fr; gap: 14px; padding: 14px; }
+  .pdv-facts { display: flex; justify-content: space-around; padding: 8px 4px; }
+  .pdv-facts > div { column-gap: 6px; }
+  .pdv-facts > div + div { border: 0; }
+  .pdv .product-information { font-size: 14px; }
+  .pdv-related header a { font-size: 12px; text-align: end; }
+  .pdv-related h2 { font-size: 14px; }
+  .pdv-row, .pdv-carousel { gap: 6px; padding: 0; }
+  .pdv-row a { flex-direction: column; font-size: 12px; text-align: center; padding: 6px; gap: 5px; }
+  .pdv-row img { width: 100%; height: 68px; }
+  .pdv-record dl { grid-template-columns: 1fr; }
+}
+@media (max-width: 365px) {
+  .pdv-actions { flex-direction: column-reverse; gap: 0; }
+  .pdv .pd-pairing > * { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdv :is(button, a) { transition: none; }
+}

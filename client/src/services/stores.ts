@@ -1,8 +1,16 @@
 import {z} from 'zod';
-import {storeListSchema,storeResponseSchema,storeRouteSchema,type StoreInput,type StorePoint} from '@saucelab/shared';
+import {storeInputSchema,storeListSchema,storeResponseSchema,storeRouteSchema,type Store,type StoreInput,type StorePoint} from '@saucelab/shared';
+import suppliedStores from '../../../server/src/data/progress-stores.json';
 import {apiRequest} from './api';
 import {restoreSession} from './auth';
 export const getStores=(signal?:AbortSignal)=>apiRequest('/stores',v=>storeListSchema.parse(v).data,{cache:'no-store',...(signal?{signal}:{})});
+// The already supplied directory is a clearly labelled preview when Atlas cannot be reached.
+// It is never written to MongoDB or represented as a live database response.
+export function getSuppliedStoreDirectory():Store[] {
+ return storeListSchema.parse({data:suppliedStores.map(({id,...input})=>({
+  ...storeInputSchema.parse(input),id,version:1,photoUrl:null,availabilitySource:'owner-reported'
+ }))}).data;
+}
 export const getAdminStores=()=>apiRequest('/admin/stores',v=>storeListSchema.parse(v).data,{cache:'no-store'});
 export const getStoreRouting=()=>apiRequest('/stores/routing',v=>z.object({data:z.object({driving:z.boolean(),walking:z.boolean()})}).parse(v).data);
 export const getStoreRoute=(origin:StorePoint,storeId:string,mode:'driving'|'walking',signal:AbortSignal)=>apiRequest('/stores/route',v=>storeRouteSchema.parse(z.object({data:z.unknown()}).parse(v).data),{method:'POST',body:JSON.stringify({origin,storeId,mode,consent:true}),signal},10000);

@@ -149,8 +149,9 @@ test('all desktop navigation, hero CTAs, feature links and ten product destinati
   ] as const) {
     await nav.getByRole('link', { name, exact: true }).click();
     if (route === '/my-lab') {
-      await expect(page).toHaveURL('/login?returnTo=%2Fmy-lab');
-      await expect(page.getByRole('heading', { name: 'Welcome back', exact: true })).toBeVisible();
+      await expect(page).toHaveURL('/my-lab');
+      await expect(page.getByText('Sign in to save private recipes. Your current Lab draft stays on this device.')).toBeVisible();
+      await expect(page.getByRole('link', { name: 'Sign In' }).last()).toHaveAttribute('href', '/login?returnTo=/my-lab');
       continue;
     }
     await expect(page).toHaveURL(route!);
@@ -185,7 +186,7 @@ test('all desktop navigation, hero CTAs, feature links and ten product destinati
   for (let index = 0; index < names.length; index++) {
     await page.locator('.catalog-card').nth(index).getByRole('link', { name: 'View Details', exact: true }).click();
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(names[index]!);
-    await expect(page.getByRole('heading', { name: 'Product Information', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Product overview', exact: true })).toBeVisible();
     await page.getByRole('banner').getByRole('navigation').getByRole('link', { name: 'Products', exact: true }).click();
   }
   await page.goto('/');

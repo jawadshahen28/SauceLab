@@ -1,23 +1,81 @@
-import {useTranslation} from 'react-i18next';
-import {localized,type Product} from '../catalog';
-import {CanonicalProductImage} from '../CanonicalProductImage';
-import {productLabPath} from '../labSelection';
-import {ProductDetailVisual} from './ProductDetailVisual';
-import {useProductDetailData} from './useProductDetailData';
+import { ChartNoAxesColumnIncreasing, ChefHat, Info, Leaf, Package, TriangleAlert, Weight } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { localized, type Product } from '../catalog';
+import { useCatalog } from '../catalogContext';
+import { ProductDetailVisual } from './ProductDetailVisual';
+import { useProductDetailData } from './useProductDetailData';
 
-const decorations:Record<Product['category'],string[]>={spicy:['chili_flakes','paprika','fresh_garlic'],ketchup:['paprika','fresh_garlic','dried_oregano'],barbecue:['black_pepper','honey','fresh_garlic'],creamy:['olive_oil','fresh_garlic','dried_oregano'],mustard:['vinegar','black_pepper','dried_oregano'],signature:['lemon_juice','fresh_garlic','dried_oregano']};
-export function ProductDetailAdapter({product}:{product:Product}){
- const {t,i18n}=useTranslation(),data=useProductDetailData(product),dir=i18n.dir()==='rtl'?'rtl':'ltr';
- const unknown=(key:'ingredients'|'nutrition'|'price'|'ph'|'color'|'texture')=>t(`catalog.information.${key}Unavailable`);
- const pairing=product.pairings.map(p=>t(`catalog.pairings.${p}`));
- return <ProductDetailVisual dir={dir} name={localized(product.names,i18n.resolvedLanguage)} secondaryName={i18n.resolvedLanguage==='en'?undefined:product.names.en} category={t(`catalog.categories.${product.category}`)} description={localized(product.descriptions,i18n.resolvedLanguage)}
-  weight={t('catalog.details.weightValue',{amount:new Intl.NumberFormat(i18n.resolvedLanguage).format(product.netWeightGrams)})}
-  bottle={<CanonicalProductImage product={product} loading="eager" fetchPriority="high"/>}
-  kitchen="/assets/experiments/kitchen.webp" decoration={decorations[product.category].map(name=>`/assets/product-details/ingredients/${name}.webp`)}
-  pairing={pairing} flavor={<><span className="pd-flavor-tag">{t(`catalog.categories.${product.category}`)}</span><div className="pd-sensory-data">{data.sensory??t('catalog.information.sensoryUnavailable')}{product.sensoryProfile&&<small>{product.sensoryProfile.source}</small>}</div></>}
-  ingredients={data.ingredients??unknown('ingredients')} nutrition={data.nutrition??unknown('nutrition')} allergens={data.allergens}
-  serving={<><p>{pairing.join(' · ')||t('catalog.details.noPairings')}</p><small>{t('catalog.suggestionNotice')}</small></>}
-  texture={data.texture??unknown('texture')} color={data.color??unknown('color')} price={data.price??unknown('price')} ph={data.ph??unknown('ph')} usage={localized(product.suggestedUses,i18n.resolvedLanguage)}
-  warning={t('catalog.information.allergenNotice')} pairingNote={t('catalog.suggestionNotice')} provenance={t('catalog.information.provenance')} decorationNote={t('catalog.details.decoration')} informationTitle={t('catalog.information.title')} backHref="/products" labHref={productLabPath(product)}
-  labels={{back:t('catalog.backToCatalog'),lab:t('catalog.useInLab'),weight:t('catalog.details.weight'),flavor:t('catalog.details.flavor'),pairing:t('catalog.suggestedPairings'),ingredients:t('catalog.information.ingredients'),nutrition:t('catalog.information.nutrition'),allergens:t('catalog.information.allergens'),serving:t('catalog.details.serving'),texture:t('catalog.information.texture'),color:t('catalog.information.color'),price:t('catalog.information.price'),ph:t('catalog.information.ph'),usage:t('catalog.suggestedUses')}}/>;
+export function ProductDetailAdapter({ product }: { product: Product }) {
+  const { t, i18n } = useTranslation();
+  const { products } = useCatalog();
+  const data = useProductDetailData(product);
+  const language = i18n.resolvedLanguage;
+  const name = localized(product.names, language);
+  const description = localized(product.descriptions, language);
+  const usage = localized(product.suggestedUses, language);
+  const category = t(`catalog.categories.${product.category}`);
+  const weight = t('catalog.details.weightValue', {
+    amount: new Intl.NumberFormat(language).format(product.netWeightGrams),
+  });
+  const related = products.filter(other => other.id !== product.id);
+  const sharesPairing = (other: Product) => other.pairings.some(pair => product.pairings.includes(pair));
+  related.sort((a, b) => Number(sharesPairing(b)) - Number(sharesPairing(a)));
+
+  const tabs = [
+    {
+      label: t('catalog.details.about'), icon: Info,
+      body: <>
+        <dl className="pdv-facts">
+          <div><Weight aria-hidden="true" /><dt>{t('catalog.details.weight')}</dt><dd>{weight}</dd></div>
+          <div><Package aria-hidden="true" /><dt>{t('catalog.details.brand')}</dt><dd>{t('progress')}</dd></div>
+        </dl>
+        <div><h2>{t('catalog.details.overview')}</h2><p>{description} {usage}</p></div>
+      </>,
+    },
+    {
+      label: t('catalog.information.ingredients'), icon: Leaf,
+      body: <div className="pd-ingredients information-grid">{data.ingredients ?? t('catalog.information.ingredientsUnavailable')}</div>,
+    },
+    {
+      label: t('catalog.information.nutrition'), icon: ChartNoAxesColumnIncreasing,
+      body: <div className="pd-nutrition">{data.nutrition ?? t('catalog.information.nutritionUnavailable')}</div>,
+    },
+    {
+      label: t('catalog.details.uses'), icon: ChefHat,
+      body: <div className="pd-usage">
+        <h2>{t('catalog.suggestedUses')}</h2><p>{usage}</p>
+        <h2>{t('catalog.suggestedPairings')}</h2>
+        <p>{product.pairings.map(pair => t(`catalog.pairings.${pair}`)).join(' · ') || t('catalog.details.noPairings')}</p>
+        <p className="pdv-note">{t('catalog.suggestionNotice')}</p>
+      </div>,
+    },
+  ];
+
+  const additional = <>
+    <aside className="pd-allergens">
+      <h2><TriangleAlert size={18} aria-hidden="true" />{t('catalog.information.allergens')}</h2>
+      {data.allergens}
+      <p className="pdv-note">{t('catalog.information.allergenNotice')}</p>
+    </aside>
+    <details className="pdv-record">
+      <summary>{t('catalog.details.measurements')}</summary>
+      <dl>
+        <div className="pd-sensory-data"><dt>{t('catalog.details.flavor')}</dt>
+          <dd>{data.sensory ?? t('catalog.information.sensoryUnavailable')}
+            {product.sensoryProfile && <small>{product.sensoryProfile.source}</small>}
+          </dd>
+        </div>
+        {(['ph', 'color', 'texture', 'price'] as const).map(key =>
+          <div key={key} className={`pd-${key}`}>
+            <dt>{t(`catalog.information.${key}`)}</dt>
+            <dd>{data[key] ?? t(`catalog.information.${key}Unavailable`)}</dd>
+          </div>)}
+      </dl>
+      <p className="pdv-note">{t('catalog.information.provenance')}</p>
+    </details>
+  </>;
+
+  return <ProductDetailVisual key={product.id} product={product} name={name} category={category}
+    description={description} dir={i18n.dir()}
+    related={related} tabs={tabs} additional={additional} />;
 }

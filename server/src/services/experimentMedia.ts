@@ -97,8 +97,21 @@ export async function deleteUnusedMedia(id:string){
 export async function cleanupUnusedMedia(olderThan:Date){const rows=await ExperimentMediaModel.find({state:'ready',references:{$size:0},uploadedAt:{$lt:olderThan.toISOString()}}).limit(50).select('mediaId').maxTimeMS(3000);let removed=0;for(const row of rows)if(await deleteUnusedMedia(row.mediaId))removed++;return removed;}
 export async function streamMedia(req:Request,res:Response){
  const id=safeId(String(req.params.id)),kind=String(req.params.kind);if(!['video','thumbnail'].includes(kind))throw fail('MEDIA_NOT_FOUND',404);
- const row=await ExperimentMediaModel.findOne({mediaId:id,state:'ready'}).maxTimeMS(3000);if(!row||kind==='video'&&row.kind!=='video')throw fail('MEDIA_NOT_FOUND',404);
- const extension=kind==='thumbnail'?'jpg':row.format,file=path(id,extension);let size:number;try{size=(await stat(file)).size;}catch{throw fail('MEDIA_NOT_FOUND',404);}
+ const row=await ExperimentMediaModel.findOne({mediaId:id,state:'ready'}).maxTimeMS(3000);if(row&&kind==='video'&&row.kind!=='video')throw fail('MEDIA_NOT_FOUND',404);
+ const extension=kind==='thumbnail'?'jpg':row?.format==='webm'?'webm':'mp4';
+ let file=path(id,extension);
+ let size=0;
+ try{size=(await stat(file)).size;}
+ catch{
+  const bundledCandidates=[
+   resolve(fileURLToPath(new URL('../../../client/public/assets/experiment-media',import.meta.url)),`${id}.${extension}`),
+   resolve(fileURLToPath(new URL('../../../client/dist/assets/experiment-media',import.meta.url)),`${id}.${extension}`)
+  ];
+  let bundled:typeof file|null=null;
+  for(const candidate of bundledCandidates){try{size=(await stat(candidate)).size;bundled=candidate;break;}catch{continue;}}
+  if(!bundled)throw fail('MEDIA_NOT_FOUND',404);
+  file=bundled;
+ }
  res.set({'Content-Type':extension==='jpg'?'image/jpeg':extension==='webm'?'video/webm':'video/mp4','Accept-Ranges':'bytes','Cache-Control':'private, max-age=0','X-Content-Type-Options':'nosniff'});
  let start=0,end=size-1;
  if(req.headers.range){const match=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);if(!match||!match[1]&&!match[2]){res.status(416).set('Content-Range',`bytes */${size}`).end();return;}

@@ -21,7 +21,7 @@ export function createAssistantHandlers(service: ReturnType<typeof createAssista
     if (active.size >= 2) return next(new HttpError(503, 'AI_BUSY', 'Assistant is busy'));
     if (service.status().configured && dailyRequests >= 50) return next(new HttpError(429, 'AI_QUOTA_EXCEEDED', 'Assistant daily limit reached'));
     active.add(fingerprint);
-    const cancellation = new AbortController(), deadline = AbortSignal.timeout(35_000), signal = AbortSignal.any([cancellation.signal, deadline]);
+    const cancellation = new AbortController(), deadline = AbortSignal.timeout(70_000), signal = AbortSignal.any([cancellation.signal, deadline]);
     const disconnect = () => { if (!res.writableEnded) cancellation.abort(); }; res.once('close', disconnect);
     try {
       const ready = service.status().configured;

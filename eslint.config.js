@@ -5,7 +5,7 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import reactRefresh from 'eslint-plugin-react-refresh';
 
 export default tseslint.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', '.cache/**', 'playwright-report/**', 'test-results/**', 'store-locator-kit/code/**'] },
+  { ignores: ['**/dist/**', '**/node_modules/**', '.cache/**', 'playwright-report/**', 'test-results/**', 'store-locator-kit/code/**', 'locator-v2-kit/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   { files: ['**/*.{js,ts,tsx}'], languageOptions: { globals: globals.node } },
