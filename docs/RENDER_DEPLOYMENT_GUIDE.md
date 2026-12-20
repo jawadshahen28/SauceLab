@@ -82,9 +82,9 @@ Keep the current Gemini provider/model selection; this release does not change t
 
 ## Videos, thumbnails and durable storage
 
-The existing published experiment's current MP4 and extracted thumbnail are bundled in `client/public/assets/experiment-media/<uuid>.mp4` and `<uuid>.jpg`. The production client build copies both files to `client/dist/assets/experiment-media/`, and the API media stream falls back to these build assets only when local disk storage does not contain the same UUID. The fallback preserves HTTP Range responses and does not expose unbundled draft/private media.
+The MP4 and extracted JPEG thumbnail for the three currently published real experiments, plus one older published-media snapshot, are bundled under `client/public/assets/experiment-media/<uuid>.mp4` and `<uuid>.jpg`. The production client build copies these files to `client/dist/assets/experiment-media/`, and the API media stream falls back to these build assets only when local disk storage does not contain the same UUID. The fallback preserves HTTP Range responses and does not expose unbundled draft/private media. The current UUID, byte and hash mapping is recorded in [PRODUCTION_EXPERIMENT_MEDIA_REPAIR.md](PRODUCTION_EXPERIMENT_MEDIA_REPAIR.md).
 
-This bundle resolves the 404 for the already-published live record. It is a one-record deployment snapshot, not a durable upload-storage solution.
+This bundle resolves the 404s for those already-published live records. It is a fixed deployment snapshot, not a durable upload-storage solution.
 
 **A free Render web service does not provide persistent local upload storage.** Its filesystem changes are lost on restart/redeploy, and persistent disks require a paid service. Do not enable one under this task's free-only authorization. See [Render free-instance limitations](https://render.com/docs/free) and [persistent disk requirements](https://render.com/docs/disks).
 
