@@ -77,7 +77,6 @@ export function SiteHeader() {
           <button className="menu-scrim" aria-label={t('nav.closeMenu')} tabIndex={-1} onClick={() => { setOpen(false); toggleRef.current?.focus(); }} />
           <nav ref={panelRef} id="mobile-navigation" className="mobile-navigation" aria-label={t('nav.mobile')}>
             {mainNavigation.map(({ to, key, icon: Icon }) => <NavLink key={to} to={to} end={to === '/'} onClick={closeMenu}><Icon size={21} aria-hidden="true" />{t(`nav.${key}`)}<ArrowUpRight className="directional-icon" size={18} aria-hidden="true" /></NavLink>)}
-            <Link to="/about-progress" onClick={closeMenu}>{t('nav.about')}</Link>
             <Link to={user ? '/profile' : '/login'} onClick={closeMenu}>{t(user ? 'nav.profile' : 'nav.login')}</Link>
             <div className="mobile-language"><LanguageSwitcher /></div>
           </nav>

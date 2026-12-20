@@ -13,7 +13,6 @@ export function SiteFooter() {
           <div className="footer-intro"><Brand /><p>{t('footer.description')}</p></div>
           <nav className="footer-navigation" aria-label={t('nav.footer')}>
             {mainNavigation.map(({ to, key }) => <Link key={to} to={to}>{t(`nav.${key}`)}</Link>)}
-            <Link to="/about-progress">{t('nav.about')}</Link>
           </nav>
           <div className="footer-languages"><p className="eyebrow">{t('language')}</p><LanguageSwitcher /><p className="preview-note">{t('footer.preview')}</p></div>
         </div>

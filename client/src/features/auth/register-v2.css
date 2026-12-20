@@ -1,0 +1,24 @@
+/* Registration extends the approved login frame without changing login styling. */
+.sl-register-v2 .sl-login-v2__layout { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:clamp(28px,4vw,68px); }
+.sl-register-v2 .sl-login-v2__card { padding:clamp(26px,2.7vw,42px); }
+.sl-register-v2 .sl-login-v2 .auth-card { max-width:none; }
+.sl-register-v2 .sl-login-v2 .auth-card h1 { font-size:clamp(29px,2.8vw,43px); }
+.sl-register-v2 .sl-login-v2 .auth-intro { margin-block-end:20px; }
+.sl-register-v2 .account-types { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-block-end:20px; }
+.sl-register-v2 .account-types legend,.sl-register-v2 .business-fields legend { margin-block-end:11px; color:#690d22; font-size:15px; font-weight:700; }
+.sl-register-v2 .account-types label { display:flex; align-items:flex-start; gap:11px; min-width:0; min-height:88px; padding:14px; border:1px solid #d8c5b5; border-radius:16px; background:#fffdf9; color:#241b18; cursor:pointer; }
+.sl-register-v2 .account-types label.selected { border:2px solid #800c25; padding:13px; background:#f4dfdf; }
+.sl-register-v2 .account-types input { width:17px; height:17px; margin-block-start:3px; accent-color:#800c25; flex-shrink:0; }
+.sl-register-v2 .account-types svg { color:#800c25; flex-shrink:0; }
+.sl-register-v2 .account-types span { min-width:0; }
+.sl-register-v2 .account-types strong { color:#800c25; font-size:16px; font-weight:700; line-height:1.4; }
+.sl-register-v2 .account-types small { display:block; color:#62534b; font-size:12px; line-height:1.55; }
+.sl-register-v2 .auth-form-grid,.sl-register-v2 .business-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+.sl-register-v2 .business-fields { margin-block:20px 0; padding:0; border:0; }
+.sl-register-v2 .business-fields legend { padding:0; }
+.sl-register-v2 .form-hint { color:#62534b; font-size:12px; line-height:1.6; margin-block:0 14px; text-align:start; }
+.sl-register-v2 .sl-login-v2 .auth-field { margin-block-end:16px; }
+.sl-register-v2 .sl-login-v2 .auth-submit { margin-block-start:12px; }
+html[dir=rtl] .sl-register-v2 .account-types label { line-height:1.65; }
+@media(max-width:900px) { .sl-register-v2 .sl-login-v2__layout { grid-template-columns:1fr; max-width:650px; gap:34px; } }
+@media(max-width:600px) { .sl-register-v2 .sl-login-v2__card { padding:26px 21px; } .sl-register-v2 .sl-login-v2 .auth-card h1 { font-size:31px; } .sl-register-v2 .account-types { grid-template-columns:1fr; gap:9px; } .sl-register-v2 .account-types label { min-height:0; padding:11px 13px; } .sl-register-v2 .account-types label.selected { padding:10px 12px; } .sl-register-v2 .auth-form-grid,.sl-register-v2 .business-fields { grid-template-columns:1fr; } }

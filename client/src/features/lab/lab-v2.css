@@ -1,0 +1,241 @@
+/* V2-003 visual shell. Never import into shared/global application styles. */
+.sl-lab-v2,.sl-lab-v2-portal{
+ --lab-paper:#fffaf4;--lab-ivory:#f8f0e8;--lab-panel:#fffaf6;--lab-panel-muted:#f3e8df;
+ --lab-ink:#352622;--lab-muted:#75645e;--lab-red:#8b1128;--lab-red-deep:#680b1c;
+ --lab-red-bright:#b7223c;--lab-red-soft:#f4dfe0;--lab-gold:#c39a54;--lab-line:#e4d4c7;
+ --lab-shadow:0 5px 16px #61332212, inset 0 1px 0 #fff;
+ --lab-primary-gradient:linear-gradient(180deg,#b9203a 0%,#8c1027 62%,#70091d 100%);
+ color:var(--lab-ink);color-scheme:light;
+}
+.sl-lab-v2{min-height:100vh;min-width:0;background:radial-gradient(ellipse at 50% 10%,#fffdf8 0,#f9eee7 55%,#eee0d8 100%);}
+.sl-lab-v2 *,.sl-lab-v2 *::before,.sl-lab-v2 *::after{box-sizing:border-box}
+.sl-lab-v2 button,.sl-lab-v2 input,.sl-lab-v2 select,.sl-lab-v2 textarea,.sl-lab-v2-portal button,.sl-lab-v2-portal input,.sl-lab-v2-portal select,.sl-lab-v2-portal textarea{font:inherit}
+.sl-lab-v2 button:focus-visible,.sl-lab-v2 a:focus-visible,.sl-lab-v2 input:focus-visible,.sl-lab-v2-portal button:focus-visible,.sl-lab-v2-portal input:focus-visible{outline:2px solid var(--lab-red);outline-offset:3px}
+.sl-lab-v2__masthead{position:relative;min-width:0;height:clamp(124px,11.3vw,198px);background-color:#f8efe6;background-position:center 49%;background-size:cover;isolation:isolate;display:grid;place-items:center;overflow:hidden;}
+.sl-lab-v2__masthead::after{content:"";position:absolute;inset:auto -1% -30px 69%;height:63px;border-radius:55% 45% 0 0;transform:rotate(-2deg);border-top:4px solid #d4ac62;box-shadow:0 -3px 16px #92642821;z-index:-1;background:linear-gradient(180deg,#f8ead6,#fffaf4 65%);}
+.sl-lab-v2__title{padding:8px 12px 15px;text-align:center;z-index:2;max-width:58%}
+.sl-lab-v2__title h1{margin:0;color:var(--lab-red-deep);line-height:1.1;font-size:clamp(28px,3vw,55px);font-weight:850;letter-spacing:-.025em}
+.sl-lab-v2[dir=rtl] .sl-lab-v2__title h1{letter-spacing:0}
+.sl-lab-v2__title h1 svg{display:inline-block;vertical-align:middle;margin-inline-end:.25em;width:.9em;height:.9em}
+.sl-lab-v2__title p{font-size:clamp(13px,1.16vw,20px);line-height:1.45;margin:10px 0 0;color:var(--lab-ink)}
+.sl-lab-v2__gold-curve{height:13px;width:clamp(120px,21vw,290px);margin:12px auto 0;border-top:3px solid var(--lab-gold);border-radius:50%;opacity:.84}
+.sl-lab-v2__hero-products{position:absolute;z-index:1;left:4%;bottom:0;width:27%;height:96%;display:flex;direction:ltr;align-items:flex-end;justify-content:center;gap:0;pointer-events:none}
+.sl-lab-v2__hero-bottle{height:86%;max-width:27%;width:auto;object-fit:contain;object-position:bottom;position:relative;z-index:2;filter:drop-shadow(2px 5px 4px #44231d24)}
+.sl-lab-v2__hero-bottle--1{height:99%;margin-inline:-1%;z-index:3}
+.sl-lab-v2__hero-chilies,.sl-lab-v2__hero-garnish{position:absolute;bottom:0;max-height:42%;width:30%;object-fit:contain;z-index:1}
+.sl-lab-v2__hero-chilies{left:0}.sl-lab-v2__hero-garnish{right:0;z-index:4}
+/* V2-003: route-scoped adaptation of the supplied shell. Never target bowl SVG
+   children, stage transforms, paths, masks, controllers or ingredient mappings. */
+.app-shell:has(.sl-lab-v2) { background:#faf3ec; color:#352622; color-scheme:light; }
+.app-shell:has(.sl-lab-v2) > .site-header { inset-block-start:8px; width:min(1800px,94%); min-height:50px; margin:8px auto 0; border:1px solid #e7d6c3; background:#fffaf3f5; box-shadow:0 6px 20px #61332212; backdrop-filter:blur(14px); }
+.app-shell:has(.sl-lab-v2) .header-inner { min-height:50px; }
+.app-shell:has(.sl-lab-v2) .brand-name { color:#28201c; font-family:Georgia,serif; }
+.app-shell:has(.sl-lab-v2) .brand-name>span { color:#97172d; }
+.app-shell:has(.sl-lab-v2) .brand-tagline { color:#746151; }
+.app-shell:has(.sl-lab-v2) .brand-divider { background:#bfa17b; }
+.app-shell:has(.sl-lab-v2) .desktop-nav { background:none; border:0; }
+.app-shell:has(.sl-lab-v2) .nav-link { color:#4c362d; }
+.app-shell:has(.sl-lab-v2) .nav-link svg { color:inherit; }
+.app-shell:has(.sl-lab-v2) .nav-link.is-active { border-color:#a52a3e; color:#fff9f0; background:linear-gradient(#b9203a,#76091e); box-shadow:0 3px 8px #8b112822; }
+.app-shell:has(.sl-lab-v2) .nav-link.is-active svg { color:inherit; }
+.app-shell:has(.sl-lab-v2) .nav-link:hover { background:#efdcca; color:#85162a; }
+.app-shell:has(.sl-lab-v2) .language-switcher { background:#f9f0e5; border-color:#e3cdb9; }
+.app-shell:has(.sl-lab-v2) .language-button { color:#695243; text-shadow:none; }
+.app-shell:has(.sl-lab-v2) .language-button[aria-pressed=true] { color:white; background:#92172d; border-radius:8px; text-shadow:none; }
+.app-shell:has(.sl-lab-v2) :is(.sign-in,.account-toggle,.menu-toggle) { color:#6d2430; }
+.app-shell:has(.sl-lab-v2) :is(.mobile-navigation,.account-dropdown) { color:#4c362d; background:#fffaf3; border-color:#e3cdb9; }
+.app-shell:has(.sl-lab-v2) :is(.mobile-navigation>a,.account-dropdown a,.account-dropdown button) { color:#722433; }
+.app-shell:has(.sl-lab-v2) .catalog-source-notice { color:#755225; background:#f3e5cc; border-color:#d9bf94; }
+.app-shell:has(.sl-lab-v2) .catalog-source-notice button { color:#831a2a; }
+.app-shell:has(.sl-lab-v2) > .site-footer { background:#f5ead8; color:#514334; border-color:#ddc7a4; }
+.app-shell:has(.sl-lab-v2) :is(.footer-intro>p,.footer-navigation a,.footer-bottom,.preview-note) { color:#6b5743; }
+.app-shell:has(.sl-lab-v2) .footer-bottom { border-color:#ddc7a4; }
+.interactive-lab.sl-final.sl-lab-v2 { --text:#352622; --muted:#75645e; --line:#e4d4c7; --gold:#ae823d; --green:#8b1128; --orange:#9c1830; --surface:#fffaf4; --lab-gold:#c39a54; --lab-gold-soft:#dbc7a5; padding:0 0 28px; min-height:0; color:var(--lab-ink); }
+.interactive-lab.sl-final.sl-lab-v2 .lab-atmosphere { background:radial-gradient(ellipse at 50% 10%,#fffdf8,#f9eee7 55%,#eee0d8); }
+.interactive-lab.sl-final.sl-lab-v2 .lab-container { width:min(1920px,94%); padding-top:0; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__masthead { height:clamp(140px,11.3vw,198px); background-image:linear-gradient(90deg,#fff9f141,#fffaf3a0 32%,#fffaf3c4 64%,#fff9f141),url('/assets/lab-v2/decor/bright-kitchen.webp'); }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title { margin-inline-start:8%; max-width:60%; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title h1 { display:flex; align-items:center; justify-content:center; gap:.2em; flex-wrap:wrap; font-size:clamp(26px,2.9vw,48px); color:#7d1024; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title em { color:inherit; font-style:normal; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title p { color:#59453d; font-size:clamp(12px,1.12vw,18px); }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__hero-products { height:94%; width:27%; max-width:380px; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__hero-bottle { max-width:none; width:auto; height:85%; margin-inline:-6%; }
+.interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__hero-bottle--1 { height:98%; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-workspace { display:grid; grid-template-columns:minmax(0,35fr) minmax(0,36fr) minmax(0,27fr); gap:clamp(12px,1.25vw,22px); align-items:start; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-workspace>* { min-width:0; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-workbench,.lab-analysis-column) { margin-block-start:0; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-shelf,.lab-analysis-column) { background:linear-gradient(145deg,#fffaf5f5,#f6e9e0eb); border:1px solid #fff; box-shadow:0 5px 16px #61332212,0 0 0 1px #e3d3c680; border-radius:18px; padding:14px; backdrop-filter:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(h2,h3,h4) { color:#7b1529; }
+.interactive-lab.sl-final.sl-lab-v2 :is(p,small,label,summary) { color:#715e53; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-panel-heading,.lab-categories,.lab-pairings,.analysis-details,.analysis-nutrition,.analysis-allergens) { border-color:#e4d4c7; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-panel-heading h2,.analysis-heading h2) { color:#781226; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-categories button { border-color:#dec9bf; color:#7b2535; background:#fffaf5; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-categories button[aria-pressed=true] { background:var(--lab-primary-gradient); color:#fffaf1; border-color:#95192e; box-shadow:0 2px 6px #8b112817; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-search,.quantity-stepper,.quantity-presets button,.mixture-history button,.mixture-row-actions button,.mixing-method,.mix-duration select) { background:#fffaf6; color:#7b2535; border-color:#dec9bf; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-search input,.quantity-stepper input) { color:#352622; background:transparent; }
+.interactive-lab.sl-final.sl-lab-v2 input::placeholder,.interactive-lab.sl-final.sl-lab-v2 textarea::placeholder { color:#8a7467; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-search:focus-within { border-color:#a63b4c; }
+.interactive-lab.sl-final.sl-lab-v2 .bottle-shelf { max-height:165px; scrollbar-color:#c7a780 transparent; }
+.interactive-lab.sl-final.sl-lab-v2 .bottle-shelf.is-expanded { max-height:410px; }
+.interactive-lab.sl-final.sl-lab-v2 .shelf-ingredient { min-height:153px; color:#64302d; border-color:#e4d4c7; background:linear-gradient(145deg,#fffdf9,#f5ebe2); box-shadow:0 2px 5px #61332209; }
+.interactive-lab.sl-final.sl-lab-v2 .shelf-ingredient img { height:110px; filter:drop-shadow(0 4px 4px #61332220); }
+.interactive-lab.sl-final.sl-lab-v2 .shelf-ingredient.is-selected { border-color:#a0253a; background:#fff3ed; box-shadow:inset 0 0 0 1px #a0253a; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.shelf-name,.shelf-amount) { color:#722433; }
+.interactive-lab.sl-final.sl-lab-v2 .shelf-check { color:#fff; background:#92182e; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-more-ingredients,.lab-supporting-panel,.lab-supporting-options button) { color:#792135; background:#fff9f3; border-color:#e1cdc1; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-supporting-options button.is-selected { border-color:#9c2036; background:#f8e6de; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-selected-label { color:#6d2434; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-more-ingredients small { color:#8b6641; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.quantity-hint,.lab-field-error) { color:#922b2e; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.selected-ingredient-copy,.pour-feedback) { color:#71303a; }
+.interactive-lab.sl-final.sl-lab-v2 .selected-ingredient-copy { background:#fffaf3b3; border:1px solid #eadbd0; border-radius:16px; box-shadow:0 3px 12px #6133220b; }
+.interactive-lab.sl-final.sl-lab-v2 .selected-ingredient-copy h2 { color:#7a162a; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-product-link,.no-selected-bottle a) { color:#8e1a31; }
+.interactive-lab.sl-final.sl-lab-v2 .current-mixture { background:linear-gradient(145deg,#fffaf4,#f3e5db); border-color:#e1cdc1; box-shadow:0 3px 12px #6133220b; }
+.interactive-lab.sl-final.sl-lab-v2 .current-mixture .mixture-row { background:#fffaf5; border-color:#e8d6c5; }
+.interactive-lab.sl-final.sl-lab-v2 .mixture-row-copy h3 { color:#74323c; }
+.interactive-lab.sl-final.sl-lab-v2 .mixture-row-copy p { color:#765e4b; }
+.interactive-lab.sl-final.sl-lab-v2 .mixing-controls { background:linear-gradient(145deg,#fffaf4,#f3e5db); border-color:#e1cdc1; box-shadow:0 3px 12px #6133220b; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.mixing-status,.mixing-status strong,.mixing-progress) { color:#7b2535; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.mix-action,.quantity-actions .button-primary,.assistant-open-button,.lab-toolbar-save,.lab-toolbar-optimize) { color:#fffaf3; background:var(--lab-primary-gradient); border:1px solid #9d2539; box-shadow:0 3px 8px #8b11281a; cursor:pointer; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.quantity-actions .button-secondary,.mixing-actions button:not(.mix-action)) { color:#7d2434; background:#fffaf4; border-color:#d8b8b0; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.mix-action svg,.quantity-actions .button svg,.assistant-open-button svg,.lab-toolbar-save svg,.lab-toolbar-optimize svg) { color:inherit; filter:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-mobile-jumps a,.lab-notice,.invalid-selection,.recipe-application-toast) { background:#fff4e5; color:#7e4d27; border-color:#d8b991; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-notice button { color:#7b2535; border-color:#caa496; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.bowl-illustration-note,.lab-live-message,.analysis-note,.lab-draft-note) { color:#76604f; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis { color:#352622; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-heading { color:#9b2038; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-heading>svg { color:#9b2038; filter:none; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-heading p { color:#7b6659; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-summary { background:#f6e7df; border-color:#e8cdc3; color:#74303b; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-row>div:first-child strong { color:#7f1c30; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-track { background:#e4d9d2; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-track span { background:linear-gradient(90deg,#b3233d,#850e25); box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-detail p { background:#fff8f0; color:#735944; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.analysis-allergen-warning,.nutrition-demo-warning) { color:#835526; background:#f8ead1; border-color:#ddc49b; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-pairings { background:transparent; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-pairings li { background:#fff8ef; color:#705441; border-color:#e5cda9; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-pairings li svg { color:#ac7e39; }
+.interactive-lab.sl-final.sl-lab-v2 .lab-ai-helper { background:#f5e4de; border:1px solid #e8cdc3; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-ai-heading,.lab-ai-heading h3,.lab-ai-heading>span) { color:#8b1830; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.analysis-nutrition input,.pricing-fields input,.pricing-fields select,.nutrition-scale-inputs input) { background:#fffaf6; color:#352622; border-color:#d9c2b4; accent-color:#8b1128; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.nutrition-table,.nutrition-table strong,.nutrition-table th,.nutrition-table td,.analysis-glance strong) { color:#5f4438; border-color:#e1cdbb; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.nutrition-table small,.nutrition-coverage p,.nutrition-table caption) { color:#7a6455; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.analysis-glance>div,.analysis-cost,.analysis-pricing) { background:#fff8f0; border-color:#e3cdbd; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.analysis-glance dt,.analysis-glance dd,.analysis-cost dd,.analysis-pricing label) { color:#79583f; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-radar { color:#9d7146; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-action-tip,.lab-toolbar-actions) { background:linear-gradient(145deg,#fffaf4,#f3e5db); border-color:#e1cdc1; box-shadow:0 5px 16px #61332212; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-action-tip h2,.lab-action-tip .toolbar-play,.lab-action-tip>button,.lab-action-cost,.lab-action-cost strong,.lab-action-cost strong small,.toolbar-cost-copy) { color:#7b1830; filter:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-cost-host,.lab-action-tip>button) { border-color:#d4b99d; }
+.interactive-lab.sl-final.sl-lab-v2 .toolbar-tip-detail { color:#5c4034; background:#fff8ef; border-color:#d8b991; box-shadow:0 8px 20px #61332222; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-reset-dialog,.assistant-confirm,.ml-dialog) { color:#352622; background:linear-gradient(145deg,#fffaf4,#f6e9e0); border-color:#dcc8b9; box-shadow:0 20px 70px #61332238; color-scheme:light; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-reset-dialog,.assistant-confirm,.ml-dialog)::backdrop { background:#38242166; backdrop-filter:blur(5px); }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-confirm button,.ml-dialog button,.ml-dialog input,.ml-dialog textarea,.ml-dialog select) { color:#6e2432; background:#fff9f0; border-color:#d7b9af; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.ml-dialog .ml-submit,.assistant-confirm button:last-child) { color:#fff; background:var(--lab-primary-gradient); border-color:#941e34; }
+.interactive-lab.sl-final.sl-lab-v2 :focus-visible { outline:2px solid #9b2038; outline-offset:3px; }
+@media(max-width:1140px) { .interactive-lab.sl-final.sl-lab-v2 .lab-workspace { grid-template-columns:minmax(0,40fr) minmax(0,60fr); } .interactive-lab.sl-final.sl-lab-v2 .lab-analysis-column { grid-column:1 / -1; } }
+@media(max-width:700px) {
+ .interactive-lab.sl-final.sl-lab-v2 .lab-workspace { display:flex; flex-direction:column; }
+ .interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__masthead { min-height:210px; height:auto; padding-top:12px; align-items:start; }
+ .interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title { max-width:100%; margin:0; padding-inline:16px; padding-bottom:85px; }
+ .interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__title h1 { font-size:27px; }
+ .interactive-lab.sl-final.sl-lab-v2 .sl-lab-v2__hero-products { width:170px; height:85px; }
+ .interactive-lab.sl-final.sl-lab-v2 .lab-analysis-column { grid-column:auto; }
+ .interactive-lab.sl-final.sl-lab-v2 .shelf-ingredient { min-height:153px; }
+}
+/* Existing Lab-owned native dialogs remain in the Lab DOM, including cost's
+   portal into lab-cost-host. No global dialog or other-page theme rules. */
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer { background:linear-gradient(145deg,#fffaf4,#f6e9e0); color:#352622; border-color:#dcc8b9; box-shadow:0 20px 70px #61332238; color-scheme:light; scrollbar-color:#bfa58a transparent; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer::backdrop { background:#38242166; backdrop-filter:blur(5px); }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-drawer>header,.assistant-context-row,.assistant-composer,.assistant-tools-panel) { color:#553b31; background:#fff8f0; border-color:#e3cec0; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-brand-icon,.assistant-lab-art) { color:#981c35; background:radial-gradient(ellipse,#f3dcd5,transparent 75%); border-color:#dfb9ab; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-lab-art>svg,.assistant-art-spark,.assistant-art-orbit,.assistant-art-dot) { color:#a47b38; border-color:#caac77; filter:none; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-art-dot { background:#ad8544; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-header-actions button,.assistant-tools-toggle,.assistant-tools-heading button,.assistant-mixture summary,.assistant-welcome-eyebrow,.assistant-suggestion-icon,.assistant-message>strong,.assistant-loading,.smart-back,.smart-custom,.smart-advanced>summary) { color:#8b1a31; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-mixture>div,.assistant-starters button,.assistant-message,.assistant-proposal,.assistant-proposal-detail,.assistant-production,.assistant-recipe-summary>span,.assistant-settings-privacy,.smart-cost-note,.smart-heat) { color:#5e4135; background:linear-gradient(145deg,#fffaf5,#f3e5db); border-color:#dfc8ba; box-shadow:0 2px 8px #61332209; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-message.is-user { background:#f1dfd6; border-color:#ddbaad; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-starters button:hover { background:#f5e2d6; border-color:#ba8c78; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-starters strong,.assistant-welcome h3,.assistant-smart-optimize h3,.assistant-brand h2,.assistant-proposal h3,.assistant-proposal h4,.smart-goal strong,.smart-comparison h4) { color:#79182c; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-welcome>p,.assistant-starters small,.assistant-message>small,.assistant-recipe-summary b,.assistant-recipe-ingredients li,.assistant-recipe-ingredients li bdi,.assistant-planning p,.assistant-planning-fields label,.assistant-inline-disclosure,.assistant-composer-hint,.assistant-privacy,.assistant-input-footer>span,.smart-goal small,.smart-examples,.smart-comparison>p) { color:#7a6253; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-error,.assistant-availability.is-unconfigured,.assistant-availability.is-unavailable) { background:#fae9d9; color:#8b3c29; border-color:#d9ae88; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-input-shell,.assistant-composer textarea,.assistant-planning-fields input,.assistant-planning-fields select,.smart-custom textarea,.assistant-proposal input,.assistant-proposal select) { color:#352622; background:#fffdf8; border-color:#d8bfb2; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-input-shell:focus-within,.smart-custom textarea:focus) { border-color:#a6384e; box-shadow:0 0 0 2px #a6384e12; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-send,.assistant-composer .assistant-send,.assistant-smart-optimize .smart-submit,.smart-result-actions button:first-child,.assistant-proposal-actions button:nth-child(2)) { background:var(--lab-primary-gradient); color:#fffaf3; border-color:#9d2539; box-shadow:0 3px 8px #8b11281a; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-proposal-actions button,.assistant-error button,.assistant-privacy button,.assistant-settings-privacy button,.smart-cost-note>button,.smart-result-actions button,.smart-preview,.smart-kept) { color:#8c2137; border-color:#d0aa9e; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-proposal>.assistant-proposal-actions button:first-child { color:#8d2137; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer .smart-goal { background:linear-gradient(145deg,#fffaf5,#f3e5db); color:#941f36; border-color:#ddc6b6; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer .smart-goal[aria-pressed=true] { background:#f6dfd7; border-color:#9b263c; box-shadow:inset 0 0 0 1px #9b263c; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.smart-meter,.assistant-comparison-meter) { background:#e5d6cb; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-badge,.assistant-purchase-consent,.smart-comparison-head) { color:#8c6434; border-color:#d8bb8e; background:#fbedd7; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.assistant-drawer input[type=checkbox],.assistant-drawer input[type=radio],.nutrition-demo-toggle input) { accent-color:#8b1128; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-header-status.is-ready { color:#527043; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-header-status.is-ready i { background:#648358; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-typing i { background:#a22b43; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .premium-cost { background:linear-gradient(145deg,#fffaf4,#f6e9e0); color:#352622; border-color:#dcc8b9; box-shadow:0 20px 70px #61332238; scrollbar-color:#bfa58a transparent; }
+.interactive-lab.sl-final.sl-lab-v2 .premium-cost::backdrop { background:#38242166; backdrop-filter:blur(5px); }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-header-icon,.premium-cost header>button) { color:#8d2238; background:#f6e5dc; border-color:#d9bfae; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-mixture-summary,.cost-currency>div,.cost-ingredient,.cost-serving,.cost-results,.cost-secondary>div,.cost-currency-confirm) { color:#5d4436; background:linear-gradient(145deg,#fffaf5,#f4e5da); border-color:#dfc8b7; box-shadow:none; }
+.interactive-lab.sl-final.sl-lab-v2 .cost-mixture-summary strong { color:#6d2734; }
+.interactive-lab.sl-final.sl-lab-v2 .cost-mixture-summary i { background:#a12c41; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-currency button,.cost-serving-presets button,.cost-currency-confirm button) { color:#7a2636; border-color:#d9bfae; background:#fff8ef; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-currency button[aria-pressed=true],.cost-serving-presets button[aria-pressed=true]) { color:#fffaf1; background:var(--lab-primary-gradient); border-color:#941e35; }
+.interactive-lab.sl-final.sl-lab-v2 .cost-ingredient.is-missing { border-color:#cfb27c; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-ingredient-heading h4,.cost-primary-value,.cost-secondary strong,.cost-breakdown bdi) { color:#83182e; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-ingredient-heading>small,.cost-incomplete,.cost-invalid,.cost-legacy-note) { color:#8a6030; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-money-input,.cost-weight-input,.premium-cost select) { background:#fffdf8; color:#4d352b; border-color:#d8bfb2; }
+.interactive-lab.sl-final.sl-lab-v2 .premium-cost input { color:#4d352b; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.cost-money-input:focus-within,.cost-weight-input:focus-within,.cost-serving-input) { border-color:#a6384e; }
+.interactive-lab.sl-final.sl-lab-v2 .cost-serving-input input { color:#8b1128; }
+.interactive-lab.sl-final.sl-lab-v2 .premium-cost .cost-optimize { color:#fffaf1; background:var(--lab-primary-gradient); box-shadow:0 3px 8px #8b11281a; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-restaurant-cost input,.lab-restaurant-cost fieldset) { background:#fffaf6; color:#352622; border-color:#dcc6b4; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.lab-restaurant-cost dd,.lab-restaurant-cost legend,.lab-restaurant-cost li,.cost-money-input>bdi) { color:#7c5a40; }
+
+/* V2-010: readability in the existing Lab analysis and AI surfaces. */
+.interactive-lab.sl-final.sl-lab-v2 .lab-analysis-column { background:#fff8f0; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis { color:#241b18; font-size:14px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-heading h2 { color:#800c25; font-size:24px; font-weight:700; line-height:1.3; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-heading p { color:#62534b; font-size:13px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-status { color:#800c25; background:#fffdf9; border-color:#d8c5b5; font-size:12px; font-weight:600; }
+.interactive-lab.sl-final.sl-lab-v2 .analysis-summary { color:#241b18; background:#f4dfdf; border-color:#d8c5b5; font-size:14px; font-weight:600; }
+.interactive-lab.sl-final.sl-lab-v2 :is(.analysis-empty,.analysis-note,.analysis-allergens p,.analysis-ingredient-evidence,.nutrition-coverage p) { color:#62534b; font-size:12px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-row { color:#241b18; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-row > div:first-child { color:#241b18; font-size:15px; font-weight:600; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-row > div:first-child strong { color:#800c25; font-size:17px; font-weight:700; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-row :is(small,p) { color:#62534b; font-size:12px; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-track { background:#d5cfcb; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-track > span { background:#800c25; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-detail { color:#62534b; font-size:12px; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-detail > summary { font-size:0; }
+.interactive-lab.sl-final.sl-lab-v2 .sensory-detail p { color:#241b18; background:#fffdf9; border:1px solid #d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis :is(summary,dt,dd,.analysis-glance>span,.analysis-facts dt,.analysis-facts dd,.nutrition-table th,.nutrition-table td,.nutrition-table caption,.nutrition-table small,.coverage-row,.coverage-row h4) { color:#62534b; font-size:12px; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis :is(summary,h4,.nutrition-table th,.analysis-facts dd,.analysis-glance strong) { color:#241b18; font-weight:600; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis :is(.analysis-glance>span,.analysis-cost-summary) { background:#fffdf9; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis :is(input,select) { color:#241b18; background:#fffdf9; border-color:#d8c5b5; font-size:14px; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis :is(input,select)::placeholder { color:#62534b; opacity:1; }
+
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer { color:#241b18; background:#fff8f0; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(header,.assistant-context-row,.assistant-composer,.assistant-tools-panel) { border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-tools-panel,.assistant-starters button,.assistant-message.is-user,.assistant-proposal,.assistant-settings-privacy,.smart-cost-note,.smart-heat) { background:#fffdf9; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-brand h2,.assistant-welcome h3,.assistant-smart-optimize h3,.assistant-tools-heading h3) { color:#800c25; font-size:24px; font-weight:700; line-height:1.35; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-starters strong,.smart-goal strong,.assistant-proposal h3,.assistant-proposal h4,.smart-comparison h4,.assistant-settings-privacy h4) { color:#800c25; font-size:16px; font-weight:700; line-height:1.45; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-message,.assistant-mixture,.assistant-starters button,.assistant-smart-optimize,.assistant-planning,.assistant-proposal,.assistant-production,.assistant-error,.assistant-availability) { color:#241b18; font-size:14px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-header-status,.assistant-mixture summary,.assistant-mixture p,.assistant-welcome>p,.assistant-starters small,.assistant-message>small,.assistant-tools-intro,.assistant-planning p,.assistant-planning-fields label,.assistant-inline-disclosure,.assistant-composer-hint,.assistant-privacy,.assistant-privacy p,.assistant-settings-privacy p,.assistant-input-footer>span,.smart-goal small,.smart-examples,.smart-comparison>p,.assistant-proposal>p,.assistant-proposal-detail p,.assistant-proposal-detail td small,.assistant-recipe-summary>span,.assistant-recipe-ingredients li,.assistant-badge) { color:#62534b; font-size:12px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-message>p,.assistant-proposal-detail li,.assistant-proposal-detail td,.assistant-proposal-detail th,.assistant-recipe-ingredients li bdi,.assistant-recipe-summary b) { color:#241b18; font-size:14px; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-message>strong,.assistant-loading,.assistant-welcome-eyebrow,.assistant-suggestion-icon,.smart-back,.smart-advanced>summary,.assistant-planning summary,.assistant-production>summary) { color:#800c25; font-size:14px; font-weight:600; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-send,.smart-submit,.assistant-proposal-actions button:nth-child(2),.smart-result-actions button:first-child) { color:#fff; background:#800c25; border-color:#800c25; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-composer textarea,.smart-custom textarea,.assistant-planning-fields input,.assistant-planning-fields select) { color:#241b18; background:#fffdf9; border-color:#d8c5b5; font-size:14px; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(textarea,input)::placeholder { color:#62534b; opacity:1; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer .smart-goal { color:#800c25; background:#fffdf9; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer .smart-goal[aria-pressed=true] { color:#800c25; background:#f4dfdf; border-color:#800c25; box-shadow:inset 0 0 0 1px #800c25; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.smart-meter,.assistant-comparison-meter) { background:#d5cfcb; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.smart-meter i,.assistant-comparison-meter i) { background:#800c25 !important; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-badge,.assistant-purchase-consent,.smart-comparison-head) { color:#62534b; background:#fffdf9; border-color:#d8c5b5; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-error,.assistant-availability.is-unconfigured,.assistant-availability.is-unavailable) { color:#800c25; background:#f4dfdf; border-color:#800c25; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-privacy button,.assistant-error button,.assistant-settings-privacy button,.assistant-proposal-actions button,.smart-cost-note>button,.smart-result-actions button) { color:#800c25; border-color:#800c25; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-planning-fields label,.smart-custom,.smart-heat label,.smart-cost-note p,.assistant-purchase-consent) { color:#241b18; font-size:14px; line-height:1.6; }
+.interactive-lab.sl-final.sl-lab-v2 .assistant-drawer :is(.assistant-welcome>p,.assistant-starters small,.smart-goal small,.smart-examples,.assistant-proposal>p,.assistant-tools-intro) { font-size:14px; }
+html[dir=rtl] .interactive-lab.sl-final.sl-lab-v2 :is(.flavor-analysis,.assistant-drawer) { line-height:1.75; }
+html[dir=rtl] .interactive-lab.sl-final.sl-lab-v2 :is(.analysis-heading h2,.assistant-welcome h3,.assistant-smart-optimize h3,.smart-goal strong) { font-weight:700; line-height:1.5; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis .sensory-detail > summary { font-size:0; overflow:hidden; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis .lab-pairings li { color:#241b18; background:#fffdf9; border-color:#d8c5b5; font-size:12px; }
+.interactive-lab.sl-final.sl-lab-v2 .flavor-analysis .lab-pairings small { color:#62534b; font-size:12px; }

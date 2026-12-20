@@ -1,31 +1,59 @@
-import { ArrowRight, Beaker, ChefHat, Compass, FlaskConical, Leaf, Lightbulb, Search, Sparkles, UtensilsCrossed } from 'lucide-react';
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { useCatalog } from '../features/products/catalogContext';
-import { Reveal } from '../components/Reveal';
-import { ProductComposition } from '../features/home/ProductComposition';
-import { localized, productDetailsPath, productCategories } from '../features/products/catalog';
-import { ProductImage } from '../features/products/ProductImage';
+import { Link } from 'react-router';
+import { ArrowUpRight, Compass, Flag, MapPinned, ShieldCheck, Truck } from 'lucide-react';
+import '../features/about-progress/about-progress.css';
 
-const capabilities = [
-  { key: 'discovery', icon: Search, available: true },
-  { key: 'combinations', icon: Lightbulb, available: false },
-  { key: 'experimentation', icon: FlaskConical, available: false },
-  { key: 'ai', icon: Sparkles, available: false },
-  { key: 'restaurants', icon: ChefHat, available: false },
-  { key: 'validation', icon: Beaker, available: false }
-] as const;
+// Canonical photographs from the existing Products cards.
+const bottles = ['hot-chili', 'thousand-island', 'sweet-chili', 'regular-ketchup', 'real-mayonnaise'] as const;
 
 export function AboutProgressPage() {
   const { t, i18n } = useTranslation();
-  const { products } = useCatalog();
-  return <>
-    <section className="collection-hero about-hero" aria-labelledby="about-title"><div className="site-container collection-hero-grid"><Reveal className="collection-hero-copy"><p className="eyebrow"><span className="eyebrow-rule" />{t('about.eyebrow')}</p><h1 id="about-title"><em>{t('progress')}</em> {t('about.headline')}</h1><p>{t('about.intro')}</p><Link className="text-link" to="/products">{t('about.exploreProducts')}<ArrowRight size={18} className="directional-icon" aria-hidden="true" /></Link></Reveal><div className="collection-hero-art"><ProductComposition /></div></div></section>
-    <section className="site-container about-collection section-space" aria-labelledby="about-collection-title"><Reveal className="section-heading"><div><p className="eyebrow">{t('about.collection.eyebrow')}</p><h2 id="about-collection-title">{t('about.collection.title', { amount: new Intl.NumberFormat(i18n.resolvedLanguage).format(products.length) })}</h2></div><Link to="/products" className="text-link">{t('products.exploreAll')}<ArrowRight size={17} className="directional-icon" aria-hidden="true" /></Link></Reveal><p className="section-description">{t('about.collection.description')}</p><div className="about-bottle-grid">{products.map((product) => <Link to={productDetailsPath(product)} key={product.id}><ProductImage product={product} sizes="(max-width: 600px) 100px, 180px" /><span>{localized(product.names, i18n.resolvedLanguage)}</span></Link>)}</div><div className="about-category-list" aria-label={t('catalog.filterLabel')}>{productCategories.map((category) => <span key={category}>{t(`catalog.categories.${category}`)}</span>)}</div><p className="culinary-note">{t('catalog.editorialNote')}</p></section>
-    <section className="about-purpose-section section-space" aria-labelledby="about-purpose-title"><div className="site-container"><Reveal className="center-heading"><p className="eyebrow">{t('about.purpose.eyebrow')}</p><h2 id="about-purpose-title">{t('about.purpose.title')}</h2><p>{t('about.purpose.description')}</p></Reveal><div className="about-purpose-grid">{capabilities.map(({ key, icon: Icon, available }) => <Reveal key={key}><article className="about-purpose-card"><Icon size={28} strokeWidth={1.4} aria-hidden="true" /><span className={`capability-status ${available ? 'available' : ''}`}>{t(available ? 'about.available' : 'planned')}</span><h3>{t(`about.purpose.${key}.title`)}</h3><p>{t(`about.purpose.${key}.description`)}</p></article></Reveal>)}</div></div></section>
-    <section className="site-container section-space about-audience" aria-labelledby="about-audience-title"><Reveal className="section-heading"><div><p className="eyebrow">{t('about.audience.eyebrow')}</p><h2 id="about-audience-title">{t('about.audience.title')}</h2></div></Reveal><div className="audience-grid"><Reveal><article className="audience-card audience-restaurants"><div className="audience-card-content"><ChefHat size={32} strokeWidth={1.4} className="text-gold" aria-hidden="true" /><h3>{t('landing.audience.restaurants.title')}</h3><p>{t('about.audience.restaurants')}</p><p className="about-audience-note">{t('about.audience.restaurantPlans')}</p><Link to="/lab" className="text-link">{t('about.visitLab')}<ArrowRight size={17} className="directional-icon" aria-hidden="true" /></Link></div></article></Reveal><Reveal><article className="audience-card audience-foodLovers"><div className="audience-card-content"><Leaf size={32} strokeWidth={1.4} className="text-gold" aria-hidden="true" /><h3>{t('landing.audience.foodLovers.title')}</h3><p>{t('about.audience.personal')}</p><p className="about-audience-note">{t('about.audience.personalPlans')}</p><Link to="/products" className="text-link">{t('about.exploreProducts')}<ArrowRight size={17} className="directional-icon" aria-hidden="true" /></Link></div></article></Reveal></div></section>
-    <section className="site-container market-section" aria-labelledby="about-market-title"><Reveal className="market-panel"><img className="market-image" src="/assets/backgrounds/istanbul.webp" width="1800" height="1200" alt={t('landing.market.imageAlt')} loading="lazy" decoding="async" /><div className="market-copy"><p className="eyebrow"><Compass size={18} aria-hidden="true" />{t('landing.market.eyebrow')}</p><h2 id="about-market-title">{t('about.market.title')}</h2><p>{t('about.market.description')}</p></div></Reveal></section>
-    <section className="site-container about-company" aria-labelledby="company-information-title"><img src="/assets/logos/progress-logo.png" width="1000" height="515" alt={t('progressLogo')} loading="lazy" /><div><h2 id="company-information-title">{t('about.company.title')}</h2><p>{t('about.company.description')}</p><p>{t('footer.branding')}</p></div></section>
-    <section className="site-container final-cta about-final-cta section-space" aria-labelledby="about-cta-title"><Reveal><span className="cta-icon"><UtensilsCrossed size={30} strokeWidth={1.4} aria-hidden="true" /></span><p className="eyebrow">{t('about.cta.eyebrow')}</p><h2 id="about-cta-title">{t('about.cta.title')}</h2><p>{t('about.cta.description')}</p><div className="about-cta-actions"><Link to="/products" className="button button-primary">{t('about.exploreProducts')}<ArrowRight size={17} className="directional-icon" aria-hidden="true" /></Link><Link to="/" className="button button-secondary">{t('about.discoverSauceLab')}</Link><Link to="/lab" className="text-link">{t('about.visitLab')}<ArrowRight size={17} className="directional-icon" aria-hidden="true" /></Link></div></Reveal></section>
-  </>;
+  const cards = [{ key: 'vision', icon: Compass }, { key: 'mission', icon: Flag }, { key: 'quality', icon: ShieldCheck }] as const;
+  return <div className="ap-page" dir={i18n.dir()}>
+    <div className="ap-container">
+      <section className="ap-hero" aria-labelledby="ap-title">
+        <div className="ap-hero-copy">
+          <span className="ap-kicker">{t('aboutV2.origin')}</span>
+          <img className="ap-logo" src="/assets/logos/progress-logo.png" alt={t('progressLogo')} width="160" height="90" />
+          <h1 id="ap-title">{t('aboutV2.title')}</h1>
+          <p className="ap-subtitle">{t('aboutV2.subtitle')}</p>
+          <p className="ap-intro">{t('aboutV2.intro')}</p>
+        </div>
+        <div className="ap-hero-art" aria-label={t('aboutV2.productVisual')} role="img">
+          <span className="ap-year">2005</span>
+          <div className="ap-hero-bottles" aria-hidden="true">{bottles.map(slug => <img key={slug} src={`/assets/products-redesign/bottles/${slug}.webp`} alt="" loading="eager" />)}</div>
+          <span className="ap-art-caption">{t('aboutV2.productCaption')}</span>
+        </div>
+      </section>
+
+      <section className="ap-values" aria-label={t('aboutV2.valuesLabel')}>
+        {cards.map(({ key, icon: Icon }) => <article className="ap-value" key={key}>
+          <div className="ap-value-heading"><Icon aria-hidden="true" size={27} strokeWidth={1.7} /><h2>{t(`aboutV2.${key}`)}</h2></div>
+          <p>{t(`aboutV2.${key}Text`)}</p>
+        </article>)}
+      </section>
+
+      <section className="ap-story" aria-label={t('aboutV2.nextChapter')}>
+        <article className="ap-distribution">
+          <div className="ap-value-heading"><Truck aria-hidden="true" size={27} strokeWidth={1.7} /><h2>{t('aboutV2.distribution')}</h2></div>
+          <p>{t('aboutV2.distributionText')}</p>
+          <Link to="/products" className="ap-link">{t('aboutV2.explore')}<ArrowUpRight aria-hidden="true" size={18} /></Link>
+        </article>
+        <article className="ap-turkey" aria-labelledby="ap-turkey-title">
+          <img src="/assets/backgrounds/istanbul.webp" alt="" loading="lazy" />
+          <div className="ap-turkey-content">
+            <span className="ap-planned">{t('aboutV2.planned')}</span>
+            <div className="ap-route-label"><MapPinned aria-hidden="true" size={22} /><span>{t('aboutV2.route')}</span></div>
+            <h2 id="ap-turkey-title">{t('aboutV2.turkey')}</h2>
+            <p>{t('aboutV2.turkeyText')}</p>
+          </div>
+        </article>
+      </section>
+
+      <section className="ap-proposals" aria-label={t('aboutV2.proposalsLabel')}>
+        <article><h2>{t('aboutV2.sauceLab')}</h2><p>{t('aboutV2.sauceLabText')}</p><Link to="/lab" className="ap-link">{t('aboutV2.visitLab')}<ArrowUpRight aria-hidden="true" size={18} /></Link></article>
+        <article><h2>{t('aboutV2.mobile')}</h2><p>{t('aboutV2.mobileText')}</p></article>
+      </section>
+    </div><div className="ap-ribbon" aria-hidden="true" />
+  </div>;
 }

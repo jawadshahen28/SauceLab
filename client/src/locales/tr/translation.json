@@ -1216,7 +1216,11 @@
     "v2Evidence": "Açık kanıt etiketleri",
     "v2UnknownPreparation": "Bu kayıt için hazırlama adımları belgelenmemiştir.",
     "v2Record": "Kayıt ve kanıt",
-    "v2Filter": { "all": "Tümü", "real": "Gerçek deneyler", "illustrative": "Açıklayıcı" },
+    "v2Filter": {
+      "all": "Tümü",
+      "real": "Gerçek deneyler",
+      "illustrative": "Açıklayıcı"
+    },
     "demo": {
       "eyebrow": "Yalnızca yerel geliştirme",
       "title": "Açıklayıcı tarif önizlemesi",
@@ -1226,8 +1230,16 @@
       "untested": "Açıklayıcı, denenmemiş",
       "step": "Malzemeleri tartın ve homojen olana kadar karıştırın.",
       "usesTitle": "Önerilen kullanımlar",
-      "burger": { "title": "Ketçap mayonez karışımı", "description": "Denenmemiş örnek tarif", "uses": "Burger ve patates" },
-      "chili": { "title": "Tatlı acı soslu mayonez", "description": "Denenmemiş örnek tarif", "uses": "Tavuk ve sandviç" }
+      "burger": {
+        "title": "Ketçap mayonez karışımı",
+        "description": "Denenmemiş örnek tarif",
+        "uses": "Burger ve patates"
+      },
+      "chili": {
+        "title": "Tatlı acı soslu mayonez",
+        "description": "Denenmemiş örnek tarif",
+        "uses": "Tavuk ve sandviç"
+      }
     },
     "intro": "Belgelenmiş mutfak deneylerini ve ölçülen sonuçları SauceLab tahminleriyle karşılaştırın.",
     "kitchen": "Mutfak Deneyleri",
@@ -1493,5 +1505,34 @@
     "photoError": "En fazla 5 MB geçerli JPEG, PNG veya WebP fotoğraf kullanın.",
     "removePhoto": "Fotoğrafı kaldır",
     "tileError": "Harita karoları yüklenemedi. Mağaza kartları ve Google Haritalar yol tarifleri kullanılabilir."
+  },
+  "aboutV2": {
+    "title": "Progress Hakkında",
+    "subtitle": "Gıda Sanayi ve Yatırım",
+    "origin": "2005’ten beri Filistin kökenli",
+    "intro": "Filistinliler tarafından 2005 yılında kurulan Progress Gıda Sanayi ve Yatırım, gıda üretimi ve dağıtımında yirmi yılı aşkın deneyime sahiptir. Şirket lezzetli, güvenli ve kaliteli ürünler sunmayı amaçlar.",
+    "vision": "Vizyonumuz",
+    "visionText": "Güvenli ve sağlıklı gıda ürünleriyle günlük yaşamı iyileştirmeye katkıda bulunan, yerel üreticiler arasında ilk tercih olmak.",
+    "mission": "Misyonumuz",
+    "missionText": "Sağlık ve çevre standartlarını gözeterek müşterilerin kalite, lezzet ve besin değeri beklentilerini karşılayan yenilikçi gıdalar sunmak.",
+    "quality": "Kalite ve gıda güvenliği",
+    "qualityText": "Progress; kalite ve gıda güvenliği standartlarına, ürün testlerine ve lezzet ile besin değerini korumayı amaçlayan üretim ve ambalajlama uygulamalarına önem verir.",
+    "distribution": "Dağıtım ağı",
+    "distributionText": "Progress, Batı Şeria ve Gazze dâhil Filistin pazarlarına hizmet veren bir dağıtım ağı tanımlar. Yeni ortaklıklar ve ihracat, açıklanan büyüme planları arasındadır.",
+    "turkey": "Filistin’den Türkiye’ye",
+    "turkeyText": "Progress ürünlerinin Türkiye pazarında tanınmasını artırmak geleceğe yönelik bir hedeftir. Bu sayfa, Türkiye’de mevcut bir dağıtım ağı, satış faaliyeti veya ortaklık olduğunu iddia etmez.",
+    "planned": "Gelecek planı",
+    "route": "Filistin’den Türkiye’ye",
+    "productVisual": "Beş orijinal Progress sos şişesi",
+    "productCaption": "Progress koleksiyonundan orijinal şişeler",
+    "valuesLabel": "Progress vizyonu, misyonu ve kalite",
+    "nextChapter": "Dağıtım ve gelecek planları",
+    "proposalsLabel": "Geleceğe yönelik SauceLab önerileri",
+    "sauceLab": "SauceLab’ın önerilen rolü",
+    "sauceLabText": "SauceLab, interaktif ürün keşfi, tarif üretimi ve tadım fikirleriyle Türkiye’de dijital tanıtımı desteklemeyi önerir. Bu bir proje önerisidir; Türkiye’de mevcut bir ticari faaliyet değildir.",
+    "mobile": "Önerilen Progress Mobile SauceLab",
+    "mobileText": "Gelecekte mobil bir tadım deneyimi, Türkiye’deki etkinliklerde ziyaretçileri Progress soslarını keşfetmeye ve tatmaya davet edebilir. Araç deneyimi henüz hayata geçirilmemiş bir öneridir.",
+    "explore": "Ürünleri keşfet",
+    "visitLab": "İnteraktif Laboratuvarı keşfet"
   }
 }

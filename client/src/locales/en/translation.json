@@ -1216,7 +1216,11 @@
     "v2Evidence": "Clear evidence labels",
     "v2UnknownPreparation": "Preparation steps have not been documented for this record.",
     "v2Record": "Record and evidence",
-    "v2Filter": { "all": "All", "real": "Real trials", "illustrative": "Illustrative" },
+    "v2Filter": {
+      "all": "All",
+      "real": "Real trials",
+      "illustrative": "Illustrative"
+    },
     "demo": {
       "eyebrow": "Local development only",
       "title": "Illustrative recipe preview",
@@ -1226,8 +1230,16 @@
       "untested": "Illustrative, untested",
       "step": "Weigh the ingredients and mix until uniform.",
       "usesTitle": "Suggested uses",
-      "burger": { "title": "Ketchup mayonnaise blend", "description": "Untested illustrative recipe", "uses": "Burgers and fries" },
-      "chili": { "title": "Sweet chili mayonnaise", "description": "Untested illustrative recipe", "uses": "Chicken and sandwiches" }
+      "burger": {
+        "title": "Ketchup mayonnaise blend",
+        "description": "Untested illustrative recipe",
+        "uses": "Burgers and fries"
+      },
+      "chili": {
+        "title": "Sweet chili mayonnaise",
+        "description": "Untested illustrative recipe",
+        "uses": "Chicken and sandwiches"
+      }
     },
     "intro": "Explore documented kitchen trials, measured results and comparisons with SauceLab estimates.",
     "kitchen": "Real Kitchen Tests",
@@ -1493,5 +1505,34 @@
     "photoError": "Use a valid JPEG, PNG or WebP photo up to 5 MB.",
     "removePhoto": "Remove photo",
     "tileError": "Map tiles could not be loaded. Store cards and Google Maps directions are still available."
+  },
+  "aboutV2": {
+    "title": "About Progress",
+    "subtitle": "Food Industries & Investment",
+    "origin": "Palestinian roots since 2005",
+    "intro": "Founded in 2005 by Palestinians, Progress Food Industries & Investment brings more than two decades of experience in producing and distributing food products. The company aims to offer delicious, safe, high-quality products.",
+    "vision": "Our vision",
+    "visionText": "To be a first choice among local producers, helping improve everyday life through safe, wholesome food products.",
+    "mission": "Our mission",
+    "missionText": "To offer innovative food products that meet customer needs for quality, taste and nutritional value, with care for health and environmental standards.",
+    "quality": "Quality & food safety",
+    "qualityText": "Progress emphasizes quality and food safety standards, product testing, and production and packaging practices designed to preserve taste and nutritional value.",
+    "distribution": "Distribution network",
+    "distributionText": "Progress describes a distribution network serving Palestinian markets, including the West Bank and Gaza. Further partnerships and exports are part of its stated expansion plans.",
+    "turkey": "From Palestine to Türkiye",
+    "turkeyText": "Expanding awareness of Progress products in the Turkish market is a future ambition. This page does not claim an existing Turkish distribution network, sales operation or partnership.",
+    "planned": "Future plan",
+    "route": "From Palestine to Türkiye",
+    "productVisual": "Five original Progress sauce bottles",
+    "productCaption": "Original bottles from the Progress collection",
+    "valuesLabel": "Progress vision, mission and quality",
+    "nextChapter": "Distribution and future plans",
+    "proposalsLabel": "Future SauceLab proposals",
+    "sauceLab": "SauceLab’s proposed role",
+    "sauceLabText": "SauceLab proposes to support Turkish digital marketing through interactive product discovery, recipe creation and tasting ideas. This is a project proposal, not an existing Turkish commercial operation.",
+    "mobile": "Proposed Progress Mobile SauceLab",
+    "mobileText": "A future mobile tasting experience could invite visitors at Turkish events to explore and taste Progress sauces. The truck experience is a proposal and has not launched.",
+    "explore": "Explore products",
+    "visitLab": "Explore the Interactive Lab"
   }
 }
